@@ -22,3 +22,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1672 | Eliton | "Melhor forma de obter renda em 2026, pra quem não tem experiência…" | 30/11 |
 | Teleprompter-2026-27-11_11-08-00 | Samuca | "Galera, bati os dois mil seguidores, agora eu vou pro TikTok Shop…" | 30/11 |
 | Teleprompter-2026-26-11_18-37-38 | Samuca | "Não é possível que você ainda não tá fazendo dinheiro com a internet… 800 reais…" (outra gravação do roteiro do 11-06; o Vitor confirmou que não é repetido; tem a Nulle) | 30/11 |
+| IMG_1683 | Eliton | "Fazer de mil a cinco mil reais aí, daqui até o final do ano…" (tem a Nulle) | 30/11 |
+| IMG_1671 | Eliton | "Muita gente me pergunta qual que é a melhor forma de fazer renda na internet…" | 30/11 |
