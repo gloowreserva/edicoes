@@ -18,3 +18,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-27-11_11-09-45 | Samuca | "Eu desisti do TikTok Shop…" | 28/11 |
 | IMG_6863 | Mat | "Se você não conseguiu fazer sua primeira venda no TikTok, esse vídeo é pra você…" | 28/11 |
 | IMG_6864 | Mat | "E eu tava postando agora os vídeos desse aplicativo…" | 28/11 |
+| IMG_1670 | Eliton | "Essa é a melhor forma de conseguir fazer renda na internet…" | 30/11 |
+| IMG_1672 | Eliton | "Melhor forma de obter renda em 2026, pra quem não tem experiência…" | 30/11 |
