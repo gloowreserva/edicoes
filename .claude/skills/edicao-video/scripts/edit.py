@@ -65,6 +65,20 @@ for i, (a, b) in enumerate(blocks):
     s0, e0 = max(lo, s0 - lead), min(hi, e0 + tail)
     if segs and s0 - segs[-1][1] < 0.02: segs[-1] = (segs[-1][0], e0)
     else: segs.append((s0, e0))
+# "remove" vale sempre, mesmo no meio de um bloco (o Whisper às vezes estica a palavra por cima de uma pausa)
+_cut = []
+for a, b in segs:
+    parts = [(a, b)]
+    for ra, rb in removes:
+        nxt = []
+        for x, y in parts:
+            if rb <= x or ra >= y: nxt.append((x, y))
+            else:
+                if ra > x: nxt.append((x, ra))
+                if rb < y: nxt.append((rb, y))
+        parts = nxt
+    _cut += parts
+segs = _cut
 # alinha tudo ao quadro, pra áudio e vídeo terem exatamente a mesma duração
 segs = [(round(a * FPS) / FPS, round(b * FPS) / FPS) for a, b in segs]
 segs = [(a, b) for a, b in segs if b - a >= 3 / FPS]
