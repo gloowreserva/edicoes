@@ -9,7 +9,7 @@ A Nulle é a marca do sachê azul (suplemento de magnésio com aminoácidos, foc
 - Usar alguns hooks abaixo **quase como estão** (só no começo) e, a partir deles, **criar variantes novas**. Não repetir a mesma variante em dois vídeos.
 - **Gênero**: muitos hooks estão no feminino ("cansada", "amiga"). Nos vídeos de homem (Samuca, Eliton, Mat), adaptar ("cansado", "mano") ou usar frases neutras.
 - **Sem emoji no texto do vídeo** (a fonte não desenha). Emojis só no texto do post. Palavras em CAIXA ALTA podem ficar (ex.: CORTISOL ALTO).
-- **Sobreposição da Nulle**: quando o produto aparece (B-roll ou vídeo falado sobre a marca), colocar 1 sobreposição da Nulle (imagens que o Vitor vai subir em `Sobreposições/` no Drive). Até lá, usar as telas da Nulle que já temos (`tela_9` página da Nulle, `tela_23` site "regular seu cortisol").
+- **Sobreposição da Nulle**: quando o produto aparece (B-roll ou vídeo falado sobre a marca), usar as sobreposições de `Sobreposições/Nulle/` no Drive junto com as do app (ver regra 5 do SKILL.md). Vídeo sem Nulle não leva nada da Nulle.
 - **⚠️ Saúde**: suplemento tem regra mais dura. Frases que prometem cura/resultado ("resolve", "parou de cair cabelo", "candidíase", "eliminar a pochete", "calça voltou a fechar em 1 semana") podem dar restrição. Preferir as versões de "pode ter relação / pode ser sinal". Sempre sinalizar ao Vitor quando usar uma frase de risco alto.
 
 ## Hooks de referência do Vitor (os melhores)

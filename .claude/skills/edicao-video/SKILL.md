@@ -32,6 +32,10 @@ description: Editar vídeos curtos verticais (TikTok) no padrão Gloow, nos esti
    - Fora esse caso, nenhuma sobreposição durante o hook (primeiros ~4,5 s do vídeo editado): lembrar que o vídeo começa na 1ª palavra, então somar o início da fala ao tempo do original.
    - Não colocar print de prova social de outra pessoa logo depois de alguém falar do próprio faturamento (parece que é dele).
    - Perfil só da própria pessoa do vídeo (perfil "Samuca Sem Dores" só em vídeo do Samuca).
+   - **Não misturar Nulle com vídeo que não é da Nulle** (regra do Vitor, 30/11). Antes de escolher sobreposição, ver se o vídeo é da Nulle: a pessoa fala "Nulle" ou o sachê azul aparece.
+     - **Vídeo da Nulle** (falado ou B-roll): sobreposições da pasta `Sobreposições/Nulle/` no Drive **junto com as do app** (2 a 4 da Nulle + as do app, conforme o estilo).
+     - **Vídeo sem Nulle**: só sobreposições do app **sem a marca**. Na gravação de tela do app (`copy_3AAD4AD4-...mov`) quase tudo é Nulle: **não usar** 6–12 s (página da Nulle, links de afiliação da Nulle), 12–45 s (site da Nulle), 54–62 s (Banco de Mídias com os vídeos do sachê), 66–90 s (vídeos do sachê). Do app sem marca: **6,5 s "Marcas Virais"**, ícones do app (`IMG_0598`, `IMG_0886`, `IMG_4361`, `9E2EDEDB…`), prints do grupo (`Provas Sociais/`), `assets/print_saldo.png`.
+   - **Sobreposições da Nulle** (`Sobreposições/Nulle/`, 11 arquivos, 30/11): `IMG_6152` card da Nulle no app (logo + sachês, "Participar"); `a8a845ef`/`a92333fc` mulher com rosto inchado/papada (antes); `d0a6c85a` sachê sendo misturado no copo; `IMG_6286` mão segurando o sachê; `IMG_6292` papada (pescoço); `IMG_6298.HEIC` busca do Google "benefício de tomar magnésio todos os dias" (converter com pillow_heif); `IMG_6668` busca "cortisol alto… o que acontece no corpo"; `IMG_6689` rosto inchado; `IMG_6721` barriga inchada; a última imagem é a ilustração "Apron Belly x FUPA"; `ScreenRecording_09-22-2026` (59 s) vídeo de especialista falando de magnésio dimalato (sono, humor). Usar na fala que combina: produto/app → card `IMG_6152`, sachê → `IMG_6286`/`d0a6c85a`, inchaço/papada → `IMG_6292`/`IMG_6689`/`IMG_6721`, cortisol → `IMG_6668`, magnésio → `IMG_6298`/ScreenRecording. Imagens de antes/inchaço: **sinalizar risco de restrição** (saúde).
 6. Sinalizar ao Vitor promessas de ganho ou de saúde que estejam na fala (ex.: "300 reais em 10 dias") — podem dar restrição.
 7. Vídeo que não é de venda (conversa solta, sem chamada) fica de fora e é avisado.
 8. **Duração livre**: o importante é não sobrar erro nem repetição. Se depois de todos os cortes o vídeo der 2 min, fica com 2 min (não cortar conteúdo só pra encurtar).
@@ -136,7 +140,8 @@ Salvar cada vídeo editado com o nome da pessoa na frente, pra facilitar subir n
 
 - `Provas Sociais/`: prints do Telegram ("primeira venda").
 - `Sobreposições/`: ícones com o Gloow App circulado, perfil "Samuca Sem Dores", vídeo do perfil, gravação de tela do app.
-- Gravação de tela do app (`copy_3AAD4AD4-...mov`, 94s) — bons quadros parados: 6,5s "Marcas Virais"; 9s página da Nulle (com "Vídeos Prontos"); 11s links de afiliação com comissão; 23s site da Nulle ("regular seu cortisol").
+- Gravação de tela do app (`copy_3AAD4AD4-...mov`, 94s) — quadros parados: 6,5s "Marcas Virais" (sem marca, serve pra qualquer vídeo); **só em vídeo da Nulle**: 9s página da Nulle (com "Vídeos Prontos"), 11s links de afiliação da Nulle com comissão, 23s site da Nulle ("regular seu cortisol"), 54s Banco de Mídias (vídeos do sachê).
+- `Sobreposições/Nulle/`: sobreposições da Nulle (ver regra 5).
 
 ## Entrega no Google Drive
 
