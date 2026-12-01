@@ -24,3 +24,7 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-26-11_18-37-38 | Samuca | "Não é possível que você ainda não tá fazendo dinheiro com a internet… 800 reais…" (outra gravação do roteiro do 11-06; o Vitor confirmou que não é repetido; tem a Nulle) | 30/11 |
 | IMG_1683 | Eliton | "Fazer de mil a cinco mil reais aí, daqui até o final do ano…" (tem a Nulle) | 30/11 |
 | IMG_1671 | Eliton | "Muita gente me pergunta qual que é a melhor forma de fazer renda na internet…" | 30/11 |
+| copy_08739877-7D5E… (C0873) | Samuca | "Turma, é por isso que eu falo pra vocês. Quem tá dentro não quer mais sair…" (já editado com legenda; tem a Nulle) | 01/12 |
+| copy_2F789EB8-4FB0… (C2F78) | Samuca | "Eu já paguei mais de 300 reais em curso…" (CTA; já editado com legenda; tem a Nulle) | 01/12 |
+| 5F9B77F4-3285… | Mat | "E, gente, aproveitando aqui o momento, envia esse grupo…" | 01/12 |
+| F4964D52-3894… | Mat | "Mais uma live finalizada, tá? Quem tá aqui no grupo…" | 01/12 |
