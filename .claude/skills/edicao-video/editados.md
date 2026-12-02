@@ -28,3 +28,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | copy_2F789EB8-4FB0… (C2F78) | Samuca | "Eu já paguei mais de 300 reais em curso…" (CTA; já editado com legenda; tem a Nulle) | 01/12 |
 | 5F9B77F4-3285… | Mat | "E, gente, aproveitando aqui o momento, envia esse grupo…" | 01/12 |
 | F4964D52-3894… | Mat | "Mais uma live finalizada, tá? Quem tá aqui no grupo…" | 01/12 |
+| IMG_8434 | Mat | "Bom dia, grupo! … acabei de sair de casa pra deixar minha esposa na estação…" (no carro) | 02/12 |
+| IMG_8435 | Mat | "Aê, tô aqui galera, andando de carro, que eu fui deixar minha esposa na estação…" | 02/12 |

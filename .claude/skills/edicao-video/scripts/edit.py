@@ -37,6 +37,30 @@ def loud(t):
     return 0 <= i < _n and ENV[i] > THR
 
 removes = [tuple(x) for x in cfg.get("remove", [])]
+# silêncios medidos no áudio também viram corte (o Whisper às vezes estica a palavra por cima da pausa e o
+# corte por palavra não acha o respiro). Desligado quando gap_max é grande (vídeo que já vem editado).
+if cfg.get("cut_silence", True) and cfg.get("gap_max", 0.25) < 10:
+    # mede na faixa da voz (300–3400 Hz): tira o ronco de carro/ar-condicionado que esconde as pausas
+    _vw = f"{work}/voz_banda.wav"
+    run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "highpass=f=300,lowpass=f=3400", "-ac", "1", "-ar", "16000", _vw])
+    with _wave.open(_vw) as _wf2:
+        _vx = np.frombuffer(_wf2.readframes(_wf2.getnframes()), np.int16).astype(np.float32) / 32768
+    _h2 = 160; _m2 = min(_n, len(_vx) // _h2)
+    _E2 = 20 * np.log10(np.sqrt((_vx[:_m2 * _h2].reshape(_m2, _h2) ** 2).mean(axis=1)) + 1e-9)
+    _T2 = cfg.get("silence_db", max(float(np.percentile(_E2, 95)) - 28, float(np.percentile(_E2, 20)) + 6))
+    _gm = cfg.get("gap_max", 0.25); _i = 0; _sil = []
+    while _i < _m2:
+        if _E2[_i] <= _T2:
+            _j = _i
+            while _j < _m2 and _E2[_j] <= _T2: _j += 1
+            a, b = _i / 100, _j / 100
+            if b - a >= _gm + 0.12 and a > 0.05 and b < dur - 0.05:
+                _sil.append((round(a + 0.08, 2), round(b - 0.05, 2)))
+            _i = _j
+        else: _i += 1
+    print("limite de silêncio (faixa da voz):", round(_T2, 1), "dB")
+    print("silêncios cortados:", len(_sil), round(sum(b - a for a, b in _sil), 2), "s")
+    removes += _sil
 def in_remove(t): return any(a <= t <= b for a, b in removes)
 def remove_between(t0, t1): return any(a < t1 and b > t0 for a, b in removes)
 
