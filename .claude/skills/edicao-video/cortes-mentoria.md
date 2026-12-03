@@ -119,3 +119,12 @@ Referências: `@alfredosoaresoficial` (mais visto: 148 mil, "Perguntei pro Alê,
 
 - **Aluna no Meet (lição do lote do Claudio):** no tira-dúvidas o Meet alterna a câmera entre o mentor e a aluna, às vezes a cada segundo. Classificar cada segundo: tela compartilhada = laterais pretas + miniatura acesa; aluna = laterais pretas sem miniatura, ou fundo totalmente diferente do mentor (diferença > 100 na faixa de parede de referência); o resto é o mentor (mesmo se mexendo). Trechos com alternância rápida: descartar. Um segundo isolado: cobrir com `broll` e conferir quadro a quadro no corte final.
 - **Lote com 10 estilos diferentes** (pedido do Eliton): amarelo, amarelo+B-roll, Ruyter+emoji, Kiwify serifado, moldura+partículas, Alfredo, Alfredo P&B, Kiwify cinema, Kiwify cinema P&B, Alfredo+B-roll.
+
+## Estilo karaokê (lote Thaís 24/11, pedido do Eliton por "um estilinho diferente")
+
+`caption_style: "karaoke"`, `hook_style: "caixa"`, `progress: true`, `alt_zoom: true`:
+- Legenda palavra por palavra (estilo Hormozi): a palavra falada acende em rosa Gloow e cresce 14%, as outras ficam brancas.
+- Hook em caixa branca com letra preta (texto nativo do TikTok).
+- Barra de progresso rosa no topo (segura até o fim).
+- Zoom alternado de 12% a cada corte (jump cut).
+- Funciona melhor com a pessoa em câmera; nos slides usa `screen_mode: "show"`.
