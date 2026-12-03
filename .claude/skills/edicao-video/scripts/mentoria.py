@@ -162,6 +162,7 @@ for i, (a, b, l) in enumerate(parts):
     if os.path.exists(out) and os.path.getsize(out) > 0: continue  # reaproveita parte já renderizada
     mid = (a + b) / 2
     z = 1.15 if any(x <= mid <= y for x, y in punch) else 1.0
+    if cfg.get("alt_zoom") and i % 2 == 1: z = max(z, 1.12)  # jump cut: zoom alternado a cada corte
     if l == "N":
         x, y, w, h = SC; sh_ = int(W * h / w) // 2 * 2
         bgf = (f"color=c=black:s={W}x{H}:r={FPS}[bg];[a]nullsink;" if CANVAS == "alfredo" else
@@ -272,7 +273,7 @@ def layout_at_out(t):
     return parts[-1][2]
 
 CS = cfg.get("caption_style", "amarelo")  # amarelo | ruyter | kiwify
-COR = {"amarelo": r"&H0000D4FF&", "ruyter": r"&H0000A5FF&", "kiwify": r"&H00932EFF&", "alfredo": r"&H002B2BE8&", "cinema": r"&H0066D84A&"}[CS]
+COR = {"amarelo": r"&H0000D4FF&", "ruyter": r"&H0000A5FF&", "kiwify": r"&H00932EFF&", "alfredo": r"&H002B2BE8&", "cinema": r"&H0066D84A&", "karaoke": r"&H00932EFF&"}[CS]
 ass = [f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -288,6 +289,7 @@ Style: CapA,Inter ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,
 Style: CapC,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,0,3,5,90,90,0,1
 Style: Head,Inter ExtraBold,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,88,100,0,0,1,0,0,2,70,70,0,1
 Style: HookSerif,Liberation Serif,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,-1,0,0,100,100,0,0,1,2,3,8,90,150,300,1
+Style: HookBox,Inter ExtraBold,60,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,16,0,8,110,170,310,1
 Style: Hook,Inter SemiBold,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,150,300,1
 Style: Sticker,Inter,70,&H00FFFFFF,&H00FFFFFF,&H00B469FF,&H00000000,-1,0,0,0,100,100,0,0,3,22,0,5,60,60,0,1
 
@@ -312,6 +314,16 @@ for i, g in enumerate(groups):
         if ws[j].startswith("-") or ws[j].startswith("$") or (ws[j - 1].endswith("$") and ws[j][:1].isdigit()): ws[j - 1] += ws.pop(j)
     if not ws: continue
     k = pick(ws)
+    if CS == "karaoke":  # palavra por palavra: a palavra falada acende em rosa e cresce
+        ts_w = [clean(x["w"]).rstrip(".,!;:").upper() for x in g]
+        idx = [j for j, x in enumerate(ts_w) if x]
+        for n, j in enumerate(idx):
+            wa = a if n == 0 else g[j]["s"]
+            wb = g[idx[n + 1]]["s"] if n + 1 < len(idx) else b
+            if wb - wa < 0.04: continue
+            txt = " ".join((r"{\c" + COR + r"\fscx114\fscy114}" + ts_w[k] + r"{\c&H00FFFFFF&\fscx100\fscy100}") if k == j else ts_w[k] for k in idx)
+            ass.append(f"Dialogue: 1,{ts(wa)},{ts(wb)},Cap,,0,0,0,,{{\\pos(540,{cap_y(wa)})}}{txt}")
+        continue
     if CS == "alfredo":  # legenda pequena; palavra-chave da lista grande e vermelha
         toks = [re.sub(r"[^\wÀ-ú$%]", "", x).lower() for x in ws]
         k = next((i for i, t in enumerate(toks) if any(h == t or (len(h) > 3 and h in t) for h in HL)), None)
@@ -332,6 +344,9 @@ def marca(t):  # *palavra* no texto do hook fica vermelha
     return re.sub(r"\*([^*]+)\*", lambda m: r"{\c&H002B2BE8&}" + m.group(1) + r"{\c&H00FFFFFF&}", t)
 if HS == "manchete":  # Alfredo: manchete fixa o vídeo todo, logo acima da cena
     ass.append(f"Dialogue: 2,{ts(0)},{ts(total)},Head,,0,0,0,,{{\\pos(540,{AY - 40})\\fad(150,0)}}" + marca(hook["text"].upper()).replace("\n", r"\N"))
+elif HS == "caixa":  # texto nativo do TikTok: letra preta em caixa branca
+    ass.append(f"Dialogue: 2,{ts(0)},{ts(hook['dur'])},HookBox,,0,0,0,,"
+               r"{\fad(80,200)\fscx80\fscy80\t(0,150,\fscx104\fscy104)\t(150,240,\fscx100\fscy100)}" + hook["text"].replace("\n", r"\N"))
 elif HS == "serifa":  # Kiwify: 1ª linha serifa itálica, última em negrito
     ls = hook["text"].split("\n")
     txt = r"\N".join(ls[:-1] + [r"{\b1}" + ls[-1] + r"{\b0}"])
@@ -400,6 +415,8 @@ if cfg.get("emoji"):  # estilo Ruyter: emoji fixo embaixo da legenda
     inputs += ["-loop", "1", "-i", f"{work}/emoji.png"]; ei = nin; nin += 1
     ey = 1545  # embaixo da legenda
     vf.append(f"{last}[{ei}:v]overlay=(W-w)/2:{ey}:shortest=1[em]"); last = "[em]"
+if cfg.get("progress"):  # barra de progresso rosa no topo
+    vf.append(f"color=c=0xFF2E93:s={W}x12:r={FPS}:d={total:.3f}[pbar];{last}[pbar]overlay=x='-w+w*t/{total:.3f}':y=0:shortest=1[pg]"); last = "[pg]"
 if cfg.get("bw"): vf.append(f"{last}hue=s=0,eq=contrast=1.12[bw]"); last = "[bw]"
 elif cfg.get("grade") == "cinema": vf.append(f"{last}eq=contrast=1.08:saturation=0.82:gamma=0.97,vignette=PI/5[gr]"); last = "[gr]"
 vf.append(f"{last}ass={assf}[vout]")
