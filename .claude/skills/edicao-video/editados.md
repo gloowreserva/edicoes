@@ -30,3 +30,7 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | F4964D52-3894… | Mat | "Mais uma live finalizada, tá? Quem tá aqui no grupo…" | 01/12 |
 | IMG_8434 | Mat | "Bom dia, grupo! … acabei de sair de casa pra deixar minha esposa na estação…" (no carro) | 02/12 |
 | IMG_8435 | Mat | "Aê, tô aqui galera, andando de carro, que eu fui deixar minha esposa na estação…" | 02/12 |
+| IMG_1713 | Eliton | "Fazendo de 500 a 1000 por semana só copiando e colando vídeos…" | 04/12 |
+| IMG_1714 | Eliton | "Como fazer de 500 até 1.000 por semana postando vídeo pronto…" (tem a Nulle no celular) | 04/12 |
+| IMG_1717 | Eliton | "Estou de férias desde o começo do ano, só copiando e colando…" | 04/12 |
+| IMG_1718 | Eliton | "Quer ficar de férias mais cedo? Copia e cola o vídeo pronto…" | 04/12 |
