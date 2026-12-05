@@ -79,6 +79,8 @@ Mesma base dos estilos 1 e 2 (começa na fala, cortes de respiro/repetição, se
 
 **Bruto repetido não é editado** (regra do Vitor, 28/11): antes de editar, conferir `editados.md` pelo número do arquivo e pelo começo da fala; se já foi editado, não editar e avisar. Outra gravação do mesmo roteiro (mesmo começo, take diferente) não conta como repetido (o Vitor confirmou, 30/11): editar com hooks e gancho diferentes dos da versão anterior. Vídeo da Nulle pode não falar o nome: conferir os quadros pelo sachê azul **a 1 quadro por segundo** (ffmpeg `fps=1` + `tile`); em miniaturas de 3–4 s o sachê pode passar (1683: aparece só de 30 a 33 s). O resto do lote segue normal (4 estilos por bruto). Depois de entregar, registrar os brutos novos em `editados.md`.
 
+**Vídeo da Nulle: foco maior na Nulle** (reforço do Vitor, 05/12): a maioria das sobreposições é da pasta Nulle (prints, imagens de antes, buscas do Google, vídeo do especialista), com 1 do app (o card da Nulle no app ou o vídeo do app). Quando a pessoa aponta "isso aqui é…" no começo, cada "isso aqui" ganha uma imagem logo abaixo do hook.
+
 **Padrão ATUAL (04/12): cada bruto vira 2 vídeos** (menos repetição; 4 brutos → 8). Sem estilo definido: **estilos 1 e 4**. Se a transcrição de um trecho sair ruim (fala que o Whisper não entende), trocar o estilo 1 por um sem legenda (2 ou 3 colorido), pra não sair legenda errada (IMG_1714, 04/12). Quando a pessoa diz "vou deixar na tela pra vocês verem como funciona", é deixa pra pôr o vídeo do app.
 
 (02/12, antes:) cada bruto vira 1 vídeo só**, no estilo que o Vitor pedir (no lote de 02/12: os 2 do Mat no estilo 1). Motivo: os vídeos estavam indo mal nos perfis e menos repetição é mais interessante. Hooks sempre diferentes entre os vídeos do lote.
@@ -103,7 +105,7 @@ Para vídeos **sem fala** (a pessoa só aparece fazendo algo, posando etc.). Nã
 - **Selo final chamativo**: no último ~1 s o texto sai e entra "GRUPO GRÁTIS / NA BIO" grande, amarelo em caixa rosa, com pop e tremida (6º argumento do script).
 - Clipes curtos de B-roll (5–10 s) que vierem no meio de um lote de vídeos falados também saem no estilo 3, com texto curto (1–2 frases).
 - Cor: o `broll.py` detecta bruto HDR do iPhone (HLG) e faz a conversão de verdade pra BT.709 (tone mapping), senão a pele fica pálida.
-- Faixas do Mixkit já usadas (lote 26/11, Eliton 1674/1675): 339, 284, 1086, 1165, 1140, 1077, 872, 989 — escolher outras no próximo lote.
+- Faixas do Mixkit já usadas: 339, 284, 1086, 1165, 1140, 1077, 872, 989 (26/11); 1147, 1141 (05/12) — escolher outras no próximo lote.
 - Script: `python3 -I scripts/broll.py VIDEO MUSICA SAIDA "TEXTO" INICIO_MUSICA $'GRUPO GRÁTIS\nNA BIO'`.
 - Exemplos de frases base do Vitor:
   - "Enquanto você tá aí só assistindo a vida dos outros, tem gente com menos de 100 seguidores fazendo venda todo dia no app rosa só de copiar e colar vídeos prontos com 1 clique e postar. Pra entender como, entra no meu perfil."

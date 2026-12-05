@@ -92,4 +92,7 @@
 68. Ninguém me viu gravando nada hoje. Mesmo assim o vídeo pronto já tá postado no app rosa. Entra no meu perfil.
 69. Conta nova não é desculpa: tem gente começando do zero com vídeo pronto de marca famosa no app rosa. Comenta "app rosa".
 
-Variantes já usadas em vídeos: 1–69 (criar novas para os próximos B-rolls).
+70. Enquanto o mundo corre, eu tô aqui de roupão com o vídeo pronto já postado no app rosa. Entra no meu perfil.
+71. Ninguém acredita que dá pra vender no ttk sem gravar nada. Eu só posto o vídeo pronto. Comenta "app rosa".
+
+Variantes já usadas em vídeos: 1–71 (criar novas para os próximos B-rolls).
