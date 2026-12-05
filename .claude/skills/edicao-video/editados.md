@@ -34,3 +34,6 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1714 | Eliton | "Como fazer de 500 até 1.000 por semana postando vídeo pronto…" (tem a Nulle no celular) | 04/12 |
 | IMG_1717 | Eliton | "Estou de férias desde o começo do ano, só copiando e colando…" | 04/12 |
 | IMG_1718 | Eliton | "Quer ficar de férias mais cedo? Copia e cola o vídeo pronto…" | 04/12 |
+| IMG_1735 | Eliton | "Como fazer dois a três salários esse mês de dezembro apenas com o seu celular…" | 05/12 |
+| IMG_1736 | Eliton | B-roll sem fala (de roupão, varanda) | 05/12 |
+| IMG_1737 | Eliton | "Isso aqui é cortisol alto, isso aqui também…" (Nulle) | 05/12 |
