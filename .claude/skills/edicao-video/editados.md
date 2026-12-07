@@ -37,3 +37,6 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1735 | Eliton | "Como fazer dois a três salários esse mês de dezembro apenas com o seu celular…" | 05/12 |
 | IMG_1736 | Eliton | B-roll sem fala (de roupão, varanda) | 05/12 |
 | IMG_1737 | Eliton | "Isso aqui é cortisol alto, isso aqui também…" (Nulle) | 05/12 |
+| IMG_1682 | Eliton | "Galera, difícil é trabalhar em cima de andaime…" (se apresenta como Wellington) | 07/12 |
+| IMG_1684 | Eliton | "Como eu fiz mais de 30 mil reais nos últimos 30 dias…" (Nulle, notebook) | 07/12 |
+| IMG_1685 | Eliton | "Vídeozinho de 10 segundos dessa marca aqui…" (Nulle, notebook) | 07/12 |
