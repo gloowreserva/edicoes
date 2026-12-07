@@ -61,6 +61,8 @@ Para vídeos **sem fala** (a pessoa só aparece fazendo algo, posando etc.). Nã
 Num lote, alternar na ordem dos arquivos do Drive: 1º estilo 1, 2º estilo 2, 3º estilo 1, 4º estilo 2...
 Continuar a alternância de onde o lote anterior parou.
 
+**Lote dobrado (pedido do Vitor):** quando ele pedir que "3 vídeos virem 6", cada vídeo bruto com fala sai em **duas versões**: uma no estilo 1 e outra no estilo 2 (hooks diferentes em cada uma). Vídeo de **marca** (não do app) sem fala segue o estilo 3.
+
 ## Pessoas
 
 - **Mat (Matheus)**: barbudo, olhos claros.
