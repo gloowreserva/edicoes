@@ -102,3 +102,16 @@ Continuar a alternância de onde o lote anterior parou.
   - Eliton: `1_vve7NIW_zznkj_r__lf6UgkVlZrU4v_`
   - Universo.glow: `1BhfIYAN-fU8NSddeFWwwYT7Z54_Oh75d`
 - As outras pastas da raiz ("00 - Gravação Bruta", "00 - ▶️ POSTAGEM ON", "00 - Frases prontas", "Referências App rosa") não são tocadas.
+
+## Aulas para o YouTube: dados sensíveis (obrigatório)
+
+Uma aula foi removida do YouTube por "assédio e bullying". Essa política inclui expor dados pessoais (doxxing), **mesmo que sejam do próprio criador ou aparecem sem querer**: e-mail, telefone, endereço, login/senha, CPF/documentos e **dados de conta bancária**.
+
+- **Nunca borrão: sempre tarja sólida** (retângulo da cor do campo + "dado protegido"). Borrão deixa ver o formato do dado (o "@" do e-mail, o tamanho do CPF).
+- Cobrir: nome completo, CPF, data de nascimento, e-mail, celular, sugestões do teclado (o iOS sugere e-mail e código de verificação), **banco escolhido**, agência, conta e a linha "Conta Bancária" depois do cadastro. "Olá <primeiro nome>" no app pode ficar.
+- Telas que rolam ou deslizam: a tarja segue o conteúdo (rastreamento por template) e mantém a última posição se o rastreamento falhar num quadro.
+- Transições (troca de app, pop-up do iOS "Salvar senha") mostram por instantes telas com dados (ex.: login com e-mail). Nessas trocas, borrar a tela inteira ou fazer um crossfade para a tela já mascarada.
+- A lista genérica de bancos do app ("Mais usados") pode aparecer: é igual para todo mundo.
+- **Antes de entregar**, rodar a verificação por OCR em **todos os quadros** dos trechos com dados (`pip install rapidocr_onnxruntime`):
+  `python3 -I scripts/verifica_dados.py VIDEO 1` (o segundo argumento é o passo em quadros). Só entregar com 0 ocorrências reais. Antes, trocar o padrão do script pelos dados da pessoa do vídeo.
+- Entrega pelo conector do Drive: limite de ~7,5 MB por arquivo. Aulas passam disso, então mandar o arquivo pelo chat e avisar.
