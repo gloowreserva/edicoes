@@ -1,9 +1,11 @@
 ---
 name: edicao-video
-description: Editar vídeos curtos verticais (TikTok) no padrão Gloow, nos estilos de edição 1, 2 e 3 (1 e 2 para vídeos falados: hook na tela, cortes de respiro, sobreposições em janela, selo de comentário; 1 com legenda e zoom, 2 limpo e sem legenda; 3 para B-roll sem fala: texto na tela e música do início ao fim). Use quando o Vitor mandar vídeos brutos no Google Drive para editar.
+description: Editar vídeos curtos verticais (TikTok) no padrão Gloow, nos estilos de edição 1, 2, 3 e 4 (4 para vídeos de tráfego já postados: não mexe em nada, só melhora a qualidade e coloca CTA para o grupo com uma sobreposição no final; 1 e 2 para vídeos falados: hook na tela, cortes de respiro, sobreposições em janela, selo de comentário; 1 com legenda e zoom, 2 limpo e sem legenda; 3 para B-roll sem fala: texto na tela e música do início ao fim). Use quando o Vitor mandar vídeos brutos no Google Drive para editar.
 ---
 
-# Edição de vídeo — Estilos de edição 1, 2 e 3
+# Edição de vídeo — Estilos de edição 1, 2, 3 e 4
+
+> **Quem conduz:** o Vitor conduz este chat. Ele pode adicionar novos estilos e/ou alterar qualquer um dos estilos daqui; a última instrução dele vale e deve ser registrada neste arquivo.
 
 ## Regras que valem para os dois estilos
 
@@ -57,6 +59,56 @@ Para vídeos **sem fala** (a pessoa só aparece fazendo algo, posando etc.). Nã
 - Exemplos de frases base do Vitor:
   - "Enquanto você tá aí só assistindo a vida dos outros, tem gente com menos de 100 seguidores fazendo venda todo dia no app rosa só de copiar e colar vídeos prontos com 1 clique e postar. Pra entender como, entra no meu perfil."
   - "Antes de ficar esperando o Shop pra começar de verdade no ttk, entra no meu perfil pra entender uma coisa: enquanto você tá aí parada achando que depende de 2000 seguidores pra vender, tem gente começando no app rosa com menos de 100 seguidores fazendo venda sem esperar liberar nada."
+
+## Estilo de edição 4 (tráfego)
+
+> **Padrão aprovado pelo Vitor (vídeo 2 + CTA IMG_7569, 14/11/2026) — seguir sempre:**
+> 1. Baixar vídeo, `Cta Vídeos/` e `Sobreposição/`; transcrever o vídeo e os CTAs (`transcribe.py`, medium).
+> 2. Vídeo principal: mexer **só** no pedido — travada de tomada repetida (`--corta`), CTA antigo do fim ("se você quer entender… comenta glow") cortado no silêncio antes dele, e quadros parados/escuros de emenda (`--desliza`). Achar com `freezedetect` e `signalstats` (YAVG < 60).
+> 3. CTA: o **mais curto** da pasta, sem pausas, erros e repetições (vários pares `:INI:FIM`). Cor = só a conversão HDR→SDR, sem ajuste nenhum.
+> 4. Texto do hook/CTA em 3 linhas, **6s na tela** (`6.5 6`), sobreposição em cartão abaixo do rosto + seta pulando (`--seta --y 1390 --maxh 250 --maxw 440` com CTA de rosto fechado). Conferir que o cartão não cobre boca/queixo.
+> 4b. Lote: CTA mais curto em todos (IMG_7569), sobreposições alternadas 1-2-3; prints altos de conversa (IMG_7561/7562) **recortados no topo** (cabeçalho do grupo + mensagem) pra caber legível no cartão.
+> 4c. Quadro parado/escuro **no meio da fala** (sem silêncio pro `--desliza`) em cena de tela: `--estica INI-FIM-ATE` cobrindo até o 1º quadro bom da cena seguinte (ex.: vídeo 3: `--estica 26.0-27.233-27.6`, `--estica 55.6-57.067-57.434`). Não usar `--troca` junto com `--estica`.
+> 4d. **Pedido do Vitor (17/11): variar a seta e deixar a sobreposição maior.** Seta: alternar `--seta-estilo 1..4` (1 branca, 2 amarela, 3 vermelha, 4 dois chevrons) de um vídeo pro outro, com `--seta-tam 120`. Sobreposição maior: `--y 1350 --maxh 320 --maxw 580` (CTA do Samuca); prints recortados mais "deitados" (7558 topo 739x470, 7561 topo 739x365, 7562 topo 739x520) pra crescerem na largura. CTA do **Mat** (carro, rosto mais baixo): `--y 1470 --maxh 240 --maxw 520` pra não cobrir a barba.
+> 4d2. **Sobreposição atemporal (Vitor, 17/11): usar SEMPRE a IMG_8236** (perfil "Grupo AULÃO Gratuito", sem data), recortada sem a borda escura de cima e sem os botões (`crop (0,22,1290,715)`). Não usar mais 7558/7561/7562: todas mostram "Aulão 15/11 – 19:00" (data vencida). A variação fica por conta da seta, do hook e do CTA.
+> 4d3. **Sobreposição nova (Vitor, 08/12): foto do grupo "Aulão T 13/12 - 19:00"** (avatar rosa do G com gorro de Natal), no lugar da IMG_8236 em todos os vídeos de tráfego. Recorte: avatar + título, sem os botões do topo (voltar, QR, menu) e sem "Adicionar descrição"; fundo cinza (244,244,244) uniformizado para os botões sumirem. Arquivo de trabalho: `grupo_1312.png` (1050x455). Quando a data do aulão vencer, pedir a foto nova ao Vitor.
+> 4d4. **Refazer só a sobreposição** de vídeos já editados: refazer do bruto com os mesmos parâmetros (mesmo CTA, mesmo texto, mesmos cortes). Vídeos 2, 4 e 5 (lote de 14/11): todos com o CTA 7569 `0.92:6.40:6.60:9.17`; 2: `55.95 --corta 32.30-33.40 --desliza 23.867-24.034:23.67 --desliza 50.567-50.767:50.40`; 4: `57.12 --desliza 34.767-34.967:34.95` (tela de carregamento); 5: `67.62`. Textos: 2 "Toca em “saiba mais” para entender\nde graça o que muitos te\ncobrariam caro pra ensinar!"; 4 "Toca em “saiba mais” e entra\nno grupo gratuito onde eu ensino\no que muitos cobram caro!"; 5 "O que muitos cobram caro pra\nensinar, eu te mostro de graça.\nToca em “saiba mais”!".
+> 4e. **CTA certo pra pessoa certa E variado (feedback do Vitor 17/11: "9 vídeos iguais é foda")**: vídeo do Mat → pasta `Cta vídeos Mat` (8184, 8185); Samuca → `Cta Vídeos Samuca` (7569, 7567, 7566, 7570…). **Revezar os CTAs da pessoa entre os vídeos do lote** (não repetir o mesmo CTA em sequência), sempre preferindo os mais curtos e tirando pausas/repetições. Cortes usados: 7569 `0.92:6.40:6.60:9.17`; 7567 `2.62:4.78:4.90:5.98:6.08:10.97`; 7566 `1.22:11.31`; 8184 `0.0:2.32:2.42:3.98:4.14:6.34:6.48:7.62`; 8185 `0.0:4.16:4.26:5.30:5.38:6.06:6.14:7.98` (a pausa depois de "casa" é curta e colada no "dá": não cortar). Hooks: alternar as variações aprovadas (todas menos a 1ª da lista) entre os vídeos do lote.
+> 4e2. CTAs do Mat que pedem "comenta aplicativo/marcas" (IMG_6774, 6775, 6776 — este com palavrão —, 6778) **não servem pro anúncio** (o botão é "saiba mais"): só 8184 e 8185, revezando. Samuca 7570: `1.62:6.70:9.74:13.28` (tira a pausa de 3s).
+> 4e3. Erros do vídeo principal que valem corrigir sem pedir: frase repetida/gaguejada (`--corta` da 1ª tomada, ex.: Mat d903ijno "Pode criar uma conta do zero mesmo, né, você pode criar…" `--corta 18.70-20.98`), travadas e quadros escuros. O CTA antigo pode começar antes do "comenta": cortar no começo do convite (ex.: "inclusive eu tô em live…", "se você quiser fazer parte…").
+> 4f. Vídeo principal bruto do iPhone (HDR, ex.: 7.mov 1440x2560): o script converte pra SDR igual ao CTA. Travada longa sem silêncio com a cena boa DEPOIS: `--estica-antes A-B-C` (vídeo 10: `4.733-5.9-10.3`).
+> 5. Conferência final (inclui **sincronia da boca**: `python3 -I scripts/sync.py ORIGINAL SAIDA t_saida:t_original_esperado ...` → 0 ms em todos os pontos depois de cada emenda; os cortes são alinhados na grade de 1/30 s pelo script): 0 congelamentos, 0 quadros escuros, áudio = vídeo em duração, retranscrever as emendas, pele do CTA ≈ pele do principal (SATAVG/YAVG no centro do rosto).
+> 6. Comando de referência:
+>    `python3 -I scripts/cta_video.py 2.mp4 55.95 out cta_IMG_7569.MOV:0.92:6.40:6.60:9.17 --corta 32.30-33.40 --desliza 23.867-24.034:23.67 --desliza 50.567-50.767:50.40`
+>    `python3 -I scripts/trafego.py out/2_cta_cta_IMG_7569.mp4 IMG_7558.jpg final.mp4 "Toca em “saiba mais” para entender\nde graça o que muitos te\ncobrariam caro pra ensinar!" 6.5 6 --sem-qualidade --seta --y 1390 --maxh 250 --maxw 440`
+
+
+Para vídeos **que já foram postados e já estão editados** (geralmente salvos do TikTok), usados em tráfego pago. Não seguem os padrões dos estilos 1, 2 e 3.
+
+- **Não mexer em nada do vídeo**: sem cortes, sem hook, sem legenda, sem zoom, sem selo, sem música. Só o que está listado aqui.
+- **Melhora de qualidade**: vídeo salvo do TikTok vem em baixa resolução (ex.: 576x1024). Ampliar para 1080x1920 com limpeza de ruído leve, nitidez e leve ajuste de contraste e cor, exportando com qualidade alta. Não recupera o que já está borrado no original.
+- **CTA perto do fim, direcionando para o grupo** (texto exato, em 3 linhas):
+  > Toca em “saiba mais” para entender de graça o que muitos te cobrariam caro pra ensinar!
+  - **Não esticar o vídeo.** O CTA entra **6s antes do fim** e fica **5s na tela** (ex.: vídeo de 58,5s → 52,5s a 57,5s).
+  - Posição: **em cima da cabeça, centralizado**, dentro da área segura do TikTok (abaixo de "Seguindo | Para você"), branco com contorno preto.
+- **Uma sobreposição só, junto com o CTA** (mesmo tempo), tirada da pasta `Sobreposição/` do Drive, em cartão com borda branca, abaixo do rosto. Nunca as três no mesmo vídeo: **ordem 1, 2, 3** pela ordem dos vídeos (1º vídeo → 1ª sobreposição, 2º → 2ª, 3º → 3ª, depois recomeça).
+  - Sobreposições atuais: 1) perfil do grupo "Aulão 15/11 - 19:00" (IMG_7558); 2) conversa do grupo com print de vendas (IMG_7561); 3) conversa do grupo com print da B4you (IMG_7562).
+- Script: `python3 -I scripts/trafego.py VIDEO SOBREPOSICAO SAIDA "LINHA1\nLINHA2\nLINHA3"` (~3,5 min por vídeo de 1 min).
+- **CTA em vídeo (novo CTA gravado)**: quando houver a pasta `Cta Vídeos/` no Drive, cada CTA vira **uma versão nova** do vídeo.
+  - **Corrigir falhas** do vídeo (quadros pretos/escuros de outra gravação, piscadas): tirar os quadros com defeito sem perder contexto nem fala (`--falha INI-FIM`; o quadro anterior segura o lugar e o áudio fica intacto). Se o corte tirar contexto demais, avisar o Vitor antes.
+  - **Cortar o CTA antigo do fim** (ex.: "se você quer entender como eu faço isso, comenta...") e emendar o CTA novo, aparado do começo ao fim da fala. O CTA fica no mesmo volume do vídeo original.
+  - **Mesma paleta de cor do começo ao fim**: CTA gravado no iPhone vem em HDR e fica com cor lavada ("fantasma") se não for convertido. O script converte para cor normal (tone mapping) e aplica o mesmo ajuste de cor do vídeo principal.
+  - Sinalizar CTA com promessa de ganho (ex.: "300 reais em menos de 10 dias").
+  - Script: `python3 -I scripts/cta_video.py VIDEO CORTE_FIM PASTA_SAIDA CTA1.mov:INI:FIM CTA2.mov:INI:FIM ... --falha INI-FIM`.
+  - **Pausas e repetições do CTA**: vários pares no mesmo CTA (`CTA.mov:0.92:6.40:6.60:9.17`) emendam só a fala boa. Usar o CTA mais curto que tiver (pedido do Vitor: nada de CTA grande).
+  - **Travada de tomada repetida** (ex.: vídeo 2, 32–33s: ele diz que vai mostrar o app, a tela aparece muda e depois aparece de novo com ele falando): `--corta INI-FIM` do fim da fala até a 2ª tomada, pra já cair nele falando e mostrando.
+  - **Zero travada (regra do Vitor: "fluxo de água")**: o vídeo salvo do TikTok pode ter 5 quadros parados + quadro escuro numa emenda. Usar `--desliza VINI-VFIM:AINI`: tira os quadros parados/escuros do vídeo e o mesmo tempo de um silêncio logo antes no áudio, então a fala segue sincronizada. Conferir no final: `freezedetect=n=0.002:d=0.15` = 0 e nenhum quadro com YAVG < 60 (`signalstats`).
+  - **CTA igual ao arquivo do Drive (feedback do Vitor)**: só a conversão HDR→SDR, **nenhum ajuste de cor por cima**. O "fantasma" vinha de um bug: o `ffprobe` devolve `arib-std-b67,` (com vírgula) e o script pulava a conversão — corrigido com `.rstrip(",")`. Com a conversão funcionando, a pele do CTA já bate com o vídeo principal (SATAVG 27 x 26). Corrigir "no olho" com `--cor-cta` deixou a pele avermelhada: não usar, salvo pedido.
+  - Sobreposição no CTA com enquadramento fechado no rosto: `--y 1390 --maxh 250 --maxw 440` (o cartão de 1290 cobria boca e queixo).
+- **Seta para baixo** (branca com contorno preto, pulando) abaixo da sobreposição, junto com o CTA: os vídeos de tráfego rodam em **anúncio do Facebook**, e o botão "Saiba mais" fica embaixo.
+- **Vídeo com CTA em vídeo + CTA escrito**: depois do `cta_video.py`, aplicar o CTA escrito + sobreposição + seta por cima, sem refazer a qualidade:
+  `python3 -I scripts/trafego.py VIDEO_CTA.mp4 SOBREPOSICAO SAIDA "LINHA1\nLINHA2\nLINHA3" --sem-qualidade --seta --y 1290 --maxh 360 --maxw 520`
+  (cartão menor e mais baixo para não cobrir o rosto e deixar espaço para a seta).
 
 ## Alternância nos lotes
 
