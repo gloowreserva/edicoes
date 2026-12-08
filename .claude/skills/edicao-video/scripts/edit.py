@@ -1,4 +1,4 @@
-"""Edição Gloow (estilos 1 e 2): começa na fala, cortes em fala corrida (guiados pelas palavras, sem respiro entre takes), hook, legenda animada (opcional), zoom alternado (opcional), sobreposições em cartão, janela no topo ou tela cheia, selo de comentário.
+"""Edição Gloow (estilos 1, 2 e 4): começa na fala, cortes em fala corrida (guiados pelas palavras, sem respiro entre takes), hook, legenda animada (opcional), zoom alternado (opcional), sobreposições em cartão, janela no topo ou tela cheia, selo de comentário.
 Uso: python3 -I edit.py config.json
 """
 import json, os, re, subprocess, sys
@@ -37,12 +37,37 @@ def loud(t):
     return 0 <= i < _n and ENV[i] > THR
 
 removes = [tuple(x) for x in cfg.get("remove", [])]
+# silêncios medidos no áudio também viram corte (o Whisper às vezes estica a palavra por cima da pausa e o
+# corte por palavra não acha o respiro). Desligado quando gap_max é grande (vídeo que já vem editado).
+if cfg.get("cut_silence", True) and cfg.get("gap_max", 0.25) < 10:
+    # mede na faixa da voz (300–3400 Hz): tira o ronco de carro/ar-condicionado que esconde as pausas
+    _vw = f"{work}/voz_banda.wav"
+    run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "highpass=f=300,lowpass=f=3400", "-ac", "1", "-ar", "16000", _vw])
+    with _wave.open(_vw) as _wf2:
+        _vx = np.frombuffer(_wf2.readframes(_wf2.getnframes()), np.int16).astype(np.float32) / 32768
+    _h2 = 160; _m2 = min(_n, len(_vx) // _h2)
+    _E2 = 20 * np.log10(np.sqrt((_vx[:_m2 * _h2].reshape(_m2, _h2) ** 2).mean(axis=1)) + 1e-9)
+    _T2 = cfg.get("silence_db", max(float(np.percentile(_E2, 95)) - 28, float(np.percentile(_E2, 20)) + 6))
+    _gm = cfg.get("gap_max", 0.25); _i = 0; _sil = []
+    while _i < _m2:
+        if _E2[_i] <= _T2:
+            _j = _i
+            while _j < _m2 and _E2[_j] <= _T2: _j += 1
+            a, b = _i / 100, _j / 100
+            if b - a >= _gm + 0.12 and a > 0.05 and b < dur - 0.05:
+                _sil.append((round(a + 0.08, 2), round(b - 0.05, 2)))
+            _i = _j
+        else: _i += 1
+    print("limite de silêncio (faixa da voz):", round(_T2, 1), "dB")
+    print("silêncios cortados:", len(_sil), round(sum(b - a for a, b in _sil), 2), "s")
+    removes += _sil
 def in_remove(t): return any(a <= t <= b for a, b in removes)
 def remove_between(t0, t1): return any(a < t1 and b > t0 for a, b in removes)
 
 gap_max = cfg.get("gap_max", 0.25)   # pausa máxima mantida dentro de uma frase
 lead = cfg.get("lead", 0.03)         # folga antes da 1ª palavra do take
 tail = cfg.get("tail", 0.06)         # folga depois da última palavra do take
+ext = cfg.get("ext", 0.20)           # quanto a borda do fim pode avançar pelo áudio (Whisper às vezes marca o fim cedo demais)
 words_all = [(w["start"], w["end"]) for seg in json.load(open(cfg["transcript"])) for w in seg["words"]]
 words_all = [(a, b) for a, b in words_all if not in_remove((a + b) / 2)]
 blocks = []
@@ -60,30 +85,73 @@ for i, (a, b) in enumerate(blocks):
     s0 = a
     while s0 - 0.01 > max(lo, a - 0.15) and loud(s0 - 0.01): s0 -= 0.01
     e0 = b
-    while e0 + 0.01 < min(hi, b + 0.20) and loud(e0): e0 += 0.01
+    while e0 + 0.01 < min(hi, b + ext) and loud(e0): e0 += 0.01
     s0, e0 = max(lo, s0 - lead), min(hi, e0 + tail)
     if segs and s0 - segs[-1][1] < 0.02: segs[-1] = (segs[-1][0], e0)
     else: segs.append((s0, e0))
+# "remove" vale sempre, mesmo no meio de um bloco (o Whisper às vezes estica a palavra por cima de uma pausa)
+_cut = []
+for a, b in segs:
+    parts = [(a, b)]
+    for ra, rb in removes:
+        nxt = []
+        for x, y in parts:
+            if rb <= x or ra >= y: nxt.append((x, y))
+            else:
+                if ra > x: nxt.append((x, ra))
+                if rb < y: nxt.append((rb, y))
+        parts = nxt
+    _cut += parts
+segs = _cut
 # alinha tudo ao quadro, pra áudio e vídeo terem exatamente a mesma duração
 segs = [(round(a * FPS) / FPS, round(b * FPS) / FPS) for a, b in segs]
 segs = [(a, b) for a, b in segs if b - a >= 3 / FPS]
 print("segmentos:", [(round(a, 2), round(b, 2)) for a, b in segs])
 
+# estilo 4: "teaser" = [ini, fim] (tempo do original) do trecho mais impactante, repetido no começo como gancho (~5 s)
+tsegs = []
+if cfg.get("teaser"):
+    # um trecho [ini, fim] ou vários [[ini, fim], ...] (ex.: frase forte + complemento curto, até ~5 s)
+    _tr = cfg["teaser"] if isinstance(cfg["teaser"][0], list) else [cfg["teaser"]]
+    for ta, tb in _tr:
+        for a, b in segs:
+            x, y = max(a, ta), min(b, tb)
+            if y - x >= 3 / FPS: tsegs.append((round(x * FPS) / FPS, round(y * FPS) / FPS))
+T = sum(b - a for a, b in tsegs)
+print("teaser:", tsegs, f"{T:.2f}s")
+
 def remap(t):
-    acc = 0.0
+    acc = T
     for a, b in segs:
         if t < a: return acc
         if t <= b: return acc + (t - a)
         acc += b - a
     return acc
-total = sum(b - a for a, b in segs)
+total = T + sum(b - a for a, b in segs)
 
 # ---------- 2. cortes + zoom alternado (vídeo trecho por trecho; áudio montado de uma vez) ----------
 z = cfg.get("zoom", 1.10)
+# estilo 4: "zoom_at" = trechos [ini, fim] (tempo do original) com zoom só nas falas importantes.
+# Os trechos de vídeo são divididos nas bordas desses intervalos (o áudio não muda).
+zoom_at = [tuple(x) for x in cfg.get("zoom_at", [])]
+vsegs = []
+for a, b in segs:
+    cuts = sorted({a, b, *[t for r in zoom_at for t in r if a < t < b]})
+    cuts = [round(t * FPS) / FPS for t in cuts]
+    for x, y in zip(cuts, cuts[1:]):
+        if y - x >= 1 / FPS: vsegs.append((x, y, any(r0 <= (x + y) / 2 <= r1 for r0, r1 in zoom_at)))
+if not zoom_at: vsegs = [(a, b, i % 2 == 1) for i, (a, b) in enumerate(segs)]
+vsegs = [(a, b, True) for a, b in tsegs] + vsegs  # o gancho entra com zoom
+# brutos de iPhone são HDR (HLG): conversão de verdade pra BT.709 (tone mapping), senão a pele fica pálida
+_trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                       "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().strip(",")
+HDR = ("zscale=t=linear:npl=203:tin=arib-std-b67:pin=bt2020:min=bt2020nc,format=gbrpf32le,zscale=p=bt709,"
+       "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=brightness=0.05:contrast=1.05,"
+       if _trc in ("arib-std-b67", "smpte2084") else "")
 parts = []
-for i, (a, b) in enumerate(segs):
-    v = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
-    if i % 2 == 1 and z > 1.001:
+for i, (a, b, zoomed) in enumerate(vsegs):
+    v = f"{HDR}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    if zoomed and z > 1.001:
         zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
         v += f",scale={zw}:{zh},crop={W}:{H}:{(zw-W)//2}:{int((zh-H)*0.35)}"
     v += f",fps={FPS},setsar=1"
@@ -99,7 +167,7 @@ run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c
 # áudio: junta as amostras exatas de cada trecho, com micro-fade de 4 ms em cada emenda (sem estalo, sem vão)
 FADE = int(SR * 0.004)
 pieces = []
-for a, b in segs:
+for a, b in tsegs + segs:
     i0 = int(round(a * SR)); n = int(round((b - a) * FPS)) * (SR // FPS)
     p = AUD[i0:i0 + n].astype(np.float32)
     if len(p) < n: p = np.vstack([p, np.zeros((n - len(p), 2), np.float32)])
@@ -126,7 +194,11 @@ def clean(txt):
 
 words = [{"w": w["word"], "s": w["start"], "e": w["end"]} for s in json.load(open(cfg["transcript"])) for w in s["words"]]
 def kept(t): return any(a - 0.02 <= t <= b + 0.02 for a, b in segs)
-words = [w for w in words if kept((w["s"] + w["e"]) / 2)]
+# "word_fix": {"inicio_da_palavra": "texto novo"} corrige palavra a palavra na legenda ("" apaga a palavra)
+for w in words:
+    k = f'{w["s"]:.2f}'
+    if k in cfg.get("word_fix", {}): w["w"] = cfg["word_fix"][k]
+words = [w for w in words if kept((w["s"] + w["e"]) / 2) and w["w"].strip()]
 groups, g = [], []
 for w in words:
     g.append(w)
@@ -145,6 +217,8 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Inter,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,560,1
 Style: Hook,Inter SemiBold,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,5,2,8,90,90,300,1
+Style: HookRosa,Inter,64,&H00FFFFFF,&H00FFFFFF,&H00B414FF,&H00B414FF,-1,0,0,0,100,100,0,0,3,18,0,8,110,110,300,1
+Style: HookBox,Inter,64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,110,110,300,1
 Style: Sticker,Inter,70,&H00FFFFFF,&H00FFFFFF,&H00B469FF,&H00000000,-1,0,0,0,100,100,0,0,3,22,0,5,60,60,0,1
 
 [Events]
@@ -156,8 +230,9 @@ for i, g in enumerate(groups if cfg.get("captions", True) else []):
     ass.append(f"Dialogue: 1,{ts(a)},{ts(b)},Cap,,0,0,0,,{pop}{txt}")
 
 hook = cfg["hook"]
-ass.append(f"Dialogue: 2,{ts(0)},{ts(hook['dur'])},Hook,,0,0,0,,"
-           r"{\fad(120,200)\fscx85\fscy85\t(0,180,\fscx103\fscy103)\t(180,280,\fscx100\fscy100)}" + hook["text"].replace("\n", r"\N"))
+if not hook.get("dur"): hook["dur"] = T  # estilo 4: hook fica na tela durante todo o gancho
+ass.append(f"Dialogue: 2,{ts(0)},{ts(hook['dur'])},{ {'box': 'HookBox', 'box_rosa': 'HookRosa'}.get(hook.get('style'), 'Hook') },,0,0,0,,"
+           r"{\fad(0,200)}" + hook["text"].replace("\n", r"\N"))
 for st in cfg.get("stickers", []):
     a, b = remap(st["start"]), remap(st["end"])
     ass.append(f"Dialogue: 3,{ts(a)},{ts(b)},Sticker,,0,0,0,,"
@@ -243,7 +318,13 @@ for k, ov in enumerate(cfg.get("overlays", [])):
                   f"setpts=PTS-STARTPTS+{a:.3f}/TB{tag}")
         fc.append(f"{last}{tag}overlay=0:0:eof_action=pass[b{k}]")
     last = f"[b{k}]"; idx += 1
-fc.append(f"{last}ass={assf}[vout]")
+# estilo 4: "look" deixa a imagem mais viva e "progress" põe uma barra de progresso fina embaixo
+post = ""
+if cfg.get("look") == "vivo":
+    post += "eq=saturation=1.18:contrast=1.06:brightness=0.01,"
+if cfg.get("progress"):
+    post += f"drawbox=x=0:y=ih-14:w='iw*t/{total:.3f}':h=14:color={cfg['progress']}@1:t=fill,"
+fc.append(f"{last}{post}ass={assf}[vout]")
 final = cfg["output"]
 run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "0:a",
      "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy",
