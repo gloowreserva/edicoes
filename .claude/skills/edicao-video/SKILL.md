@@ -18,6 +18,8 @@ description: Editar vídeos curtos verticais (TikTok) no padrão Gloow, nos esti
    - A transcrição (`scripts/transcribe.py`) é literal, mantém repetições; rodar `python3 -I scripts/dedupe.py transcricao.json` para listar as repetições e colocar cada uma em `remove`.
    - O transcritor às vezes ainda junta duas tentativas numa só: onde houver vão estranho entre palavras, retranscrever o trecho com `python3 -I scripts/trecho.py audio.wav INICIO FIM` antes de decidir o corte.
    - Depois de cortar, conferir o trecho no vídeo editado (retranscrever) para garantir que a frase sai uma vez só.
+  - Se a última tentativa sair embolada (o transcritor não entende nem no bruto), manter a tentativa limpa.
+  - Se a primeira sílaba de um take sair comida (ex.: "qualquer" virando "o que"), medir onde a voz começa e aumentar o `lead` (ex.: 0,10) no config desse vídeo.
 4. **Selo rosa** "comenta PALAVRA" quando a pessoa pede o comentário.
 5. **Sobreposições no momento da fala que combina** (quando fala do app, das marcas, da comunidade).
    - Vídeo de tela do app → **janela no topo** (`"type": "pip"`), nunca tela cheia. Gravação de tela que muda rápido vira quadro parado da tela certa.
@@ -97,6 +99,8 @@ Continuar a alternância de onde o lote anterior parou.
 
 - Subir os vídeos editados com a ferramenta `create_file` do conector Google Drive (`base64Content` = referência `sha256:<hash>:<caminho absoluto>`, `contentMimeType` `video/mp4`, `disableConversionToGoogleType: true`).
 - **Regra do Vitor: não mexer em nada no Drive** (não mover, renomear, apagar nem editar). Só **subir** os vídeos editados na pasta certa.
+- Se o conector recusar o envio por tamanho (aconteceu na parte 3, até com 18 MB), não piorar a qualidade: entregar os vídeos pelo chat (SendUserFile) e avisar o Vitor para subir na pasta da pessoa.
+- Nome do arquivo: `Pessoa_NUMERO_estiloN.mp4` (ex.: `Eliton_1686_estilo1.mp4`).
 - Destino: pasta **"00 - ⏯️ POSTAGEM STAND BY (AGUARDANDO)"** (id `1Cx4WfPwmhR2UsuNGzEoPPcBaroDLofm4`, dentro da pasta raiz `1BEtIt9SzaappmPbInoOwEcDdHEVJ568n`), na subpasta da pessoa do vídeo:
   - Matheus (Mat): `14uHGLQTCvyS5E96B3aqG3u_zRXVVDabt`
   - Samuel (Samuca): `1fAuehTadroP1ovpUnmM9PaVB5a9fDvf8`
