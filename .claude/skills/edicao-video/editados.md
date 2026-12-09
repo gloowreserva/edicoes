@@ -40,3 +40,9 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1682 | Eliton | "Galera, difícil é trabalhar em cima de andaime…" (se apresenta como Wellington) | 07/12 |
 | IMG_1684 | Eliton | "Como eu fiz mais de 30 mil reais nos últimos 30 dias…" (Nulle, notebook) | 07/12 |
 | IMG_1685 | Eliton | "Vídeozinho de 10 segundos dessa marca aqui…" (Nulle, notebook) | 07/12 |
+| IMG_1686 | Eliton | "O maior hack da internet em 2026 para você fazer grana com vídeo pronto…" (Nulle na mão) | 08/12 |
+| IMG_1687 | Eliton | "Como essa marca de magnésio aqui me fez bater mais de 30 mil reais em novembro…" | 08/12 |
+| IMG_1706 | Eliton | "Eu tô tendo mais de 9 mil reais aqui, ó, postando vídeo pronto sem aparecer…" | 08/12 |
+| IMG_1705 | Eliton | "Vou te mostrar em 30 segundos como é que você vai fazer seus primeiros R$500 por semana…" | 08/12 |
+| IMG_1707 | Eliton | "Eu usei essa estratégia dos vídeos prontos aqui, ó, pra fazer mais de 9 mil reais nesse mês de novembro…" | 08/12 |
+| IMG_7605, IMG_7607, IMG_7617 | Samuca | já editados antes; o Vitor pediu mais 1 versão de cada (09/12): 7605 estilo 1 `_v2`, 7607 estilo 2 `_v2`, 7617 (B-roll) estilo 3 `_v3`, com hooks e sobreposições diferentes das versões anteriores | 09/12 |
