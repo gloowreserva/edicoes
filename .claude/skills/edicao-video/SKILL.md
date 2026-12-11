@@ -94,7 +94,12 @@ TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideia
 - Hook: abre com os ingredientes em tela cheia (imagem/vídeo) e uma pergunta escrita (ex.: "Cravo + canela + limão: o que isso faz no seu corpo?"), depois corta para a pessoa.
 - Sem legenda, zoom 1.0, 2–3 sobreposições em pip.
 
-**Primeiro lote (amostra para o pessoal):** 1 vídeo, editado uma vez em cada formato (TZ1 e TZ2), entregue no chat.
+- **Hook sempre diferente em todos os vídeos** (TZ1 e TZ2, nunca repetir texto), ocupando os 4–5 primeiros segundos (`dur` 4,5–5).
+- **Poucas sobreposições, só onde a fala pede** (Vitor: "não coloca sobreposição sem necessidade, o ideal é ficar bem centralizado"): janela no topo, centralizada (`"type": "pip"`, `"align_top": false`; Samuca `"size": [520, 560], "y": 200`).
+- **Sobreposições** (`Sobreposições/Tz pro/` no Drive): `IMG_1760` gengibre; `IMG_1761` limões; `IMG_1762` panela com água fervendo; `IMG_1763` sal; `IMG_1781` chia no copo d'água; `IMG_1782` vinagre de maçã com maçãs. Fome/saciedade → chia; "o que ela tomou"/inibidor → gengibre ou limão.
+- Gravações de teleprompter vêm deitadas (1920x1080 com rotação −90): o ffmpeg gira sozinho; usar caminhos absolutos no config.
+
+**Primeiro teste (11/12):** Teleprompter do Samuca (esposa Naia, inibidor de apetite) em TZ1, entregue no chat para o Vitor mostrar ao pessoal.
 
 ## Lotes com vários estilos do mesmo bruto
 
