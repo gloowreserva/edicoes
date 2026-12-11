@@ -1,9 +1,9 @@
 ---
 name: edicao-video
-description: Editar vídeos curtos verticais (TikTok) no padrão Gloow. Estilos falados: 1 (legenda, zoom), 2 (limpo, sem legenda) e 4 (gancho com o trecho mais impactante, hook em caixa rosa); 3 para B-roll sem fala (texto e música do início ao fim); estilos TZ1 e TZ2 só para a marca TZ Pro (hook viral de 4–5 s, posicionamento de profissional, sobreposições de ingredientes); e o estilo de tráfego (vídeos já postados para anúncio: melhora a qualidade, CTA em vídeo e escrito, sobreposição do grupo e seta). Use quando o Vitor mandar vídeos no Google Drive para editar.
+description: Editar vídeos curtos verticais (TikTok) no padrão Gloow. Estilos falados: 1 (legenda, zoom), 2 (limpo, sem legenda) e 4 (gancho com o trecho mais impactante, hook em caixa rosa); 3 para B-roll sem fala (texto e música do início ao fim); estilos TZ1, TZ2 e TZ3 só para a marca TZ Pro (hook viral de 4–5 s, posicionamento de profissional, sobreposições de ingredientes); e o estilo de tráfego (vídeos já postados para anúncio: melhora a qualidade, CTA em vídeo e escrito, sobreposição do grupo e seta). Use quando o Vitor mandar vídeos no Google Drive para editar.
 ---
 
-# Edição de vídeo — Estilos de edição 1, 2, 3, 4, TZ1, TZ2 e tráfego
+# Edição de vídeo — Estilos de edição 1, 2, 3, 4, TZ1, TZ2, TZ3 e tráfego
 
 > **Quem conduz:** o Vitor conduz este chat. Ele pode adicionar novos estilos e/ou alterar qualquer um dos estilos daqui; a última instrução dele vale e deve ser registrada neste arquivo.
 
@@ -75,7 +75,7 @@ Mesma base dos estilos 1 e 2 (começa na fala, cortes de respiro/repetição, se
 - **Sem legenda** (`"captions": false`). Sobreposições só o suficiente (1 a 3, janela no topo), nenhuma durante o gancho.
 - Legenda (estilo 1): erro de palavra que o `replace` não pega (frase quebrada entre blocos) corrige com `"word_fix": {"inicio_da_palavra": "texto"}` ("" apaga).
 
-## Estilos TZ1 e TZ2 (só para a marca TZ Pro — Vitor, 11/12)
+## Estilos TZ1, TZ2 e TZ3 (só para a marca TZ Pro — Vitor, 11/12)
 
 TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideias totalmente diferentes). Os vídeos são feitos por pessoas que se posicionam como doutores/profissionais. **Estilos exclusivos**: não usar TZ1/TZ2 em vídeos que não são da TZ Pro, e não usar os estilos 1/2/3/4 nem material do app (prints de saldo, grupo, telas do app) nos vídeos da TZ Pro. Não misturar com Nulle.
 
@@ -98,6 +98,8 @@ TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideia
 - **Poucas sobreposições, só onde a fala pede** (Vitor: "não coloca sobreposição sem necessidade, o ideal é ficar bem centralizado"): janela no topo, centralizada (`"type": "pip"`, `"align_top": false`; Samuca `"size": [520, 560], "y": 200`).
 - **Sobreposições** (`Sobreposições/Tz pro/` no Drive): `IMG_1760` gengibre; `IMG_1761` limões; `IMG_1762` panela com água fervendo; `IMG_1763` sal; `IMG_1781` chia no copo d'água; `IMG_1782` vinagre de maçã com maçãs. Fome/saciedade → chia; "o que ela tomou"/inibidor → gengibre ou limão.
 - Gravações de teleprompter vêm deitadas (1920x1080 com rotação −90): o ffmpeg gira sozinho; usar caminhos absolutos no config.
+
+**TZ3 — "Sem sobreposição"** (Vitor, 11/12): igual ao TZ1 (hook de 4–5 s, legenda, zoom alternado, cortes), mas **sem nenhuma sobreposição**; só hook, legenda e selo de comentário quando a pessoa pede. Pensado para os vídeos do Samuca, que pedem pouca ou nenhuma sobreposição (o Vitor ainda vai confirmar quando usar TZ1 ou TZ3 com ele). Hook também diferente de todos os outros.
 
 **Primeiro teste (11/12):** Teleprompter do Samuca (esposa Naia, inibidor de apetite) em TZ1, entregue no chat para o Vitor mostrar ao pessoal.
 

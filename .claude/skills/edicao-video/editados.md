@@ -47,3 +47,4 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1707 | Eliton | "Eu usei essa estratégia dos vídeos prontos aqui, ó, pra fazer mais de 9 mil reais nesse mês de novembro…" | 08/12 |
 | IMG_7605, IMG_7607, IMG_7617 | Samuca | já editados antes; o Vitor pediu mais 1 versão de cada (09/12): 7605 estilo 1 `_v2`, 7607 estilo 2 `_v2`, 7617 (B-roll) estilo 3 `_v3`, com hooks e sobreposições diferentes das versões anteriores | 09/12 |
 | Teleprompter-2026-09-12_16-52-33 | Samuca | TZ1 (teste TZ Pro, 11/12) | hook "Ela abria a geladeira toda hora… até descobrir isso" |
+| Teleprompter-2026-09-12_16-52-33 | Samuca | TZ3 (sem sobreposição, 11/12) | hook "A fome mandava nela. Hoje não manda mais" |
