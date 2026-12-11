@@ -1,9 +1,9 @@
 ---
 name: edicao-video
-description: Editar vídeos curtos verticais (TikTok) no padrão Gloow. Estilos falados: 1 (legenda, zoom), 2 (limpo, sem legenda) e 4 (gancho com o trecho mais impactante, hook em caixa rosa); 3 para B-roll sem fala (texto e música do início ao fim); e o estilo de tráfego (vídeos já postados para anúncio: melhora a qualidade, CTA em vídeo e escrito, sobreposição do grupo e seta). Use quando o Vitor mandar vídeos no Google Drive para editar.
+description: Editar vídeos curtos verticais (TikTok) no padrão Gloow. Estilos falados: 1 (legenda, zoom), 2 (limpo, sem legenda) e 4 (gancho com o trecho mais impactante, hook em caixa rosa); 3 para B-roll sem fala (texto e música do início ao fim); estilos TZ1 e TZ2 só para a marca TZ Pro (hook viral de 4–5 s, posicionamento de profissional, sobreposições de ingredientes); e o estilo de tráfego (vídeos já postados para anúncio: melhora a qualidade, CTA em vídeo e escrito, sobreposição do grupo e seta). Use quando o Vitor mandar vídeos no Google Drive para editar.
 ---
 
-# Edição de vídeo — Estilos de edição 1, 2, 3, 4 e tráfego
+# Edição de vídeo — Estilos de edição 1, 2, 3, 4, TZ1, TZ2 e tráfego
 
 > **Quem conduz:** o Vitor conduz este chat. Ele pode adicionar novos estilos e/ou alterar qualquer um dos estilos daqui; a última instrução dele vale e deve ser registrada neste arquivo.
 
@@ -74,6 +74,27 @@ Mesma base dos estilos 1 e 2 (começa na fala, cortes de respiro/repetição, se
 - Visual próprio: imagem mais viva (`"look": "vivo"`), **barra de progresso rosa** embaixo (`"progress": "0xFF14B4"`), **zoom só nas falas importantes** (`"zoom_at"`, `"zoom": 1.15`).
 - **Sem legenda** (`"captions": false`). Sobreposições só o suficiente (1 a 3, janela no topo), nenhuma durante o gancho.
 - Legenda (estilo 1): erro de palavra que o `replace` não pega (frase quebrada entre blocos) corrige com `"word_fix": {"inicio_da_palavra": "texto"}` ("" apaga).
+
+## Estilos TZ1 e TZ2 (só para a marca TZ Pro — Vitor, 11/12)
+
+TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideias totalmente diferentes). Os vídeos são feitos por pessoas que se posicionam como doutores/profissionais. **Estilos exclusivos**: não usar TZ1/TZ2 em vídeos que não são da TZ Pro, e não usar os estilos 1/2/3/4 nem material do app (prints de saldo, grupo, telas do app) nos vídeos da TZ Pro. Não misturar com Nulle.
+
+**Base comum**
+- **Hook = os 4–5 primeiros segundos**, com cara de viralizar (quebra de padrão, curiosidade, afirmação forte). Hook diferente em TZ1 e TZ2.
+- Sobreposições da pasta da TZ Pro no Drive (ingredientes: cravo, canela, limão etc. e o produto), aparecendo na hora em que a pessoa fala do item.
+- CTA: não precisa adicionar. Se a pessoa já fala/mostra um CTA no vídeo, manter.
+- Sem promessa de quilos, prazos ou cura; frases de risco baixo ("ajuda", "pode contribuir"). Avisar o Vitor se o bruto tiver promessa forte.
+- Antes de editar, ver os frames do vídeo (ffmpeg) para não cobrir o que já aparece no bruto.
+
+**TZ1 — "Autoridade"** (ritmo do estilo 1)
+- Hook: a pessoa falando, corte seco no início, zoom de impacto e texto grande de afirmação (ex.: "Pare de tomar chá de canela do jeito errado").
+- Legenda, zoom alternado, ingredientes em card.
+
+**TZ2 — "Curiosidade"** (ritmo do estilo 2)
+- Hook: abre com os ingredientes em tela cheia (imagem/vídeo) e uma pergunta escrita (ex.: "Cravo + canela + limão: o que isso faz no seu corpo?"), depois corta para a pessoa.
+- Sem legenda, zoom 1.0, 2–3 sobreposições em pip.
+
+**Primeiro lote (amostra para o pessoal):** 1 vídeo, editado uma vez em cada formato (TZ1 e TZ2), entregue no chat.
 
 ## Lotes com vários estilos do mesmo bruto
 
