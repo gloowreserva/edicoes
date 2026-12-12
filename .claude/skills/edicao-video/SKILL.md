@@ -101,7 +101,7 @@ TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideia
 - **Provas sociais e produto da TZ Pro** (`Sobreposições/Tz pro/`, 12/12; o Drive tem cópias duplicadas de 5782, 5792, 5794, 5800):
   - `IMG_8132.PNG` antes e depois da mesma mulher, 78 → 65 (selos vermelho/verde). Casa com a fala "saiu do 78… está com menos de 65" (esposa do Samuca). Card `"maxw": 520, "maxh": 950, "tilt": 0, "y": 150`. Sinalizar risco de restrição (antes/depois).
   - `IMG_8130.PNG` print de WhatsApp de cliente ("tô utilizando o remédio… vou ser a pessoa que mais vai perder peso"). **Mostra o telefone da pessoa: cobrir/cortar o número antes de usar.** Para fala de quem está usando/depoimentos.
-  - Pote vermelho (cápsulas): `IMG_5471` e `644cf145` (rótulo/tabela, fundo claro e mesa), `IMG_5782`/`IMG_5784` (no sofá rosa, `5784` com código de barras de frente), `IMG_5786`/`IMG_5792`/`IMG_5794` (na mão de uma mulher), `IMG_5800` (na mão, frente ao espelho), `IMG_5794` também em árvore. Janela no topo centralizada.
+  - Pote vermelho (cápsulas): `IMG_5471` (tabela nutricional, fundo claro), `IMG_5782`/`IMG_5784` (no sofá rosa, `5784` com código de barras de frente), `IMG_5786`/`IMG_5792`/`IMG_5794` (na mão de uma mulher), `IMG_5800` (na mão, frente ao espelho), `644cf145` (pote num galho de árvore). Janela no topo centralizada.
   - `IMG_1798.JPG` cravo-da-índia (pequena, 235 px; usar em janela pequena) com o texto "Poderoso Anti-Viral" (risco de alegação de saúde).
 - Gravações de teleprompter vêm deitadas (1920x1080 com rotação −90): o ffmpeg gira sozinho; usar caminhos absolutos no config.
 
