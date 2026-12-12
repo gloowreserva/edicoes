@@ -90,9 +90,7 @@ TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideia
 - Hook: a pessoa falando, corte seco no início, zoom de impacto e texto grande de afirmação (ex.: "Pare de tomar chá de canela do jeito errado").
 - Legenda, zoom alternado, ingredientes em card.
 
-**TZ2 — "Curiosidade"** (ritmo do estilo 2)
-- Hook: abre com os ingredientes em tela cheia (imagem/vídeo) e uma pergunta escrita (ex.: "Cravo + canela + limão: o que isso faz no seu corpo?"), depois corta para a pessoa.
-- Sem legenda, zoom 1.0, 2–3 sobreposições em pip.
+**TZ2** (redefinido pelo Vitor, 12/12): **igual ao TZ1, só sem legenda** (`"captions": false`) **e com hook diferente**. Mantém as mesmas sobreposições, cortes e zoom alternado do TZ1 do mesmo bruto. Cada bruto da TZ Pro vira TZ1 + TZ2.
 
 - **Hook sempre diferente em todos os vídeos** (TZ1 e TZ2, nunca repetir texto), ocupando os 4–5 primeiros segundos (`dur` 4,5–5).
 - **Poucas sobreposições, só onde a fala pede** (Vitor: "não coloca sobreposição sem necessidade, o ideal é ficar bem centralizado"): janela no topo, centralizada (`"type": "pip"`, `"align_top": false`; Samuca `"size": [520, 560], "y": 200`).
