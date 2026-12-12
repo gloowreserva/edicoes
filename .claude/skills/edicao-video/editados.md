@@ -49,3 +49,4 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-09-12_16-52-33 | Samuca | TZ1 (teste TZ Pro, 11/12) | hook "Ela abria a geladeira toda hora… até descobrir isso" |
 | Teleprompter-2026-09-12_16-52-33 | Samuca | TZ3 (sem sobreposição, 11/12) | hook "A fome mandava nela. Hoje não manda mais" |
 | Teleprompter-2026-09-12_16-52-33 | Samuca | TZ1 `_v2` (12/12): sobreposições pelo contexto — pote na mão (inibidor), antes/depois 78→65, pote com rótulo (falsificado) | mesmo hook do TZ1 |
+| Teleprompter-2026-11-12_15-52-27 | Eliton | TZ1 (12/12), cravo-da-índia | hook "Tem um dos alimentos mais poderosos do mundo escondido no seu armário" |
