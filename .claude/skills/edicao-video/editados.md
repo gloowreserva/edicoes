@@ -54,3 +54,6 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1822 | Eliton | "Esse aplicativo aqui me permitiu fazer até dois salários nessa última semana…" (app) estilo 1 + 2 | 14/12 |
 | IMG_1823 | Eliton | "Como eu fiz quatro salários estas últimas duas semanas…" (app) estilo 1 + 2 | 14/12 |
 | IMG_1824 | Eliton | "Ganhando mais que médico em casa…" (app) estilo 1 + 2 | 14/12 |
+| Teleprompter-2026-14-12_11-43-24 | Eliton | TZ Pro, chia "Essa sementinha custa 5 reais…" TZ1 + TZ2 | 14/12 |
+| Teleprompter-2026-14-12_11-45-31 | Eliton | TZ Pro, chia "Barriga inchada todos os dias não é normal…" TZ1 + TZ2 | 14/12 |
+| Teleprompter-2026-14-12_11-49-37 | Eliton | TZ Pro, chia "Se você é daquelas pessoas que atacam a geladeira à noite…" TZ1 + TZ2 | 14/12 |
