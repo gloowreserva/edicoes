@@ -57,3 +57,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-14-12_11-43-24 | Eliton | TZ Pro, chia "Essa sementinha custa 5 reais…" TZ1 + TZ2 | 14/12 |
 | Teleprompter-2026-14-12_11-45-31 | Eliton | TZ Pro, chia "Barriga inchada todos os dias não é normal…" TZ1 + TZ2 | 14/12 |
 | Teleprompter-2026-14-12_11-49-37 | Eliton | TZ Pro, chia "Se você é daquelas pessoas que atacam a geladeira à noite…" TZ1 + TZ2 | 14/12 |
+| Teleprompter-2026-14-12_11-47-56 | Eliton | TZ Pro, chia "Está passando dias… sem ir ao banheiro?" TZ1 + TZ2 | 14/12 |
+| Teleprompter-2026-14-12_11-51-48 | Eliton | TZ Pro, chia "Tá todo mundo falando da semente de chia… forma errada" TZ1 + TZ2 | 14/12 |
