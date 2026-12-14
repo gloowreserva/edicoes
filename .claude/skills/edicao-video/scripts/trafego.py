@@ -7,6 +7,8 @@ uso: python3 -I trafego.py VIDEO SOBREPOSICAO SAIDA "TEXTO DO CTA" [ANTES_DO_FIM
   --seta-estilo N : 1 branca/contorno preto, 2 amarela/contorno preto, 3 vermelha/contorno branco, 4 dois chevrons
   --seta-tam N    : tamanho da seta em px (padrão 150; com cartão grande usar ~120)
   --y N --maxh N --maxw N : posição/tamanho do cartão da sobreposição (padrão 1110, 470, 600)
+  --hook "L1\\nL2" : hook no começo, no estilo do vídeo 3 do Samuca (texto nativo do TikTok: branco, sombra leve,
+                    centralizado na altura do peito), do quadro 0 até --hook-dura décimos de segundo (padrão 45 = 4,5s)
 """
 import json, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter
@@ -19,6 +21,11 @@ def opt(nome, padrao):
 def flag(nome):
     if nome in argv: argv.remove(nome); return True
     return False
+def sopt(nome):
+    if nome in argv:
+        i = argv.index(nome); v = argv[i + 1]; del argv[i:i + 2]; return v
+    return None
+hook, hook_dura = sopt("--hook"), opt("--hook-dura", 45) / 10
 qualidade, seta = not flag("--sem-qualidade"), flag("--seta")
 ESTILO, SETA_TAM = opt("--seta-estilo", 1), opt("--seta-tam", 150)
 Y, MAXH, MAXW = opt("--y", 1110), opt("--maxh", 470), opt("--maxw", 600)
@@ -45,11 +52,12 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: CTA,Inter SemiBold,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,5,2,8,100,100,250,1
+Style: HOOK,Inter SemiBold,60,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,0,0,0,0,100,100,0,0,1,1.5,3,2,90,90,280,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,{ts(a)},{ts(b)},CTA,,0,0,0,,{{\\fad(150,150)}}{linhas}
-""")
+""" + (f"Dialogue: 0,{ts(0)},{ts(hook_dura)},HOOK,,0,0,0,,{{\\fad(0,150)}}" + hook.replace("\\n", r"\N") + "\n" if hook else ""))
 
 # ---- sobreposição: cartão com borda branca, canto arredondado e sombra ----
 im = Image.open(sob).convert("RGB"); im.thumbnail((MAXW, MAXH), Image.LANCZOS)

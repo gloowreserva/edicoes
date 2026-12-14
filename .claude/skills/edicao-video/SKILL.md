@@ -104,6 +104,15 @@ Para vídeos **que já foram postados e já estão editados** (geralmente salvos
   `python3 -I scripts/trafego.py VIDEO_CTA.mp4 SOBREPOSICAO SAIDA "LINHA1\nLINHA2\nLINHA3" --sem-qualidade --seta --y 1290 --maxh 360 --maxw 520`
   (cartão menor e mais baixo para não cobrir o rosto e deixar espaço para a seta).
 
+### Estilo 4 a partir de bruto (padrão "vídeo 3 do Samuca", dez/2026)
+
+Bruto do iPhone (ainda não postado) + CTA gravado à parte. Edit simples:
+1. Whisper no bruto e no CTA. Cortar com `--corta` no `cta_video.py`: frases abandonadas, trechos sem fala (ex.: mostrando tela de senha do celular) e a primeira tentativa de frase repetida. Cortar o CTA antigo no `CORTE_FIM`.
+2. CTA separado com as pausas tiradas pelos pares `:INI:FIM`.
+3. `trafego.py ... --hook "L1\nL2\nL3"`: hook no começo, texto nativo do TikTok (branco, sombra leve, na altura do peito, sem cobrir boca/barba), 4,5s. No fim, o texto "Toca em “saiba mais”…" + cartão IMG_8236 + seta, como sempre.
+4. Sobreposições no meio do vídeo saem da pasta de sobreposições do Vitor. Onde a pessoa já mostra o app no celular, não cobrir.
+Exemplo (Mat IMG_8761 + CTA IMG_8759): `cta_video.py IMG_8761.MP4 79.27 out IMG_8759.MP4:0.0:0.72:0.98:7.08:8.15:9.15:9.66:10.86:11.36:12.10 --corta 18.25-30.42 --corta 72.78-76.10`, depois `trafego.py ... 9.7 6 --sem-qualidade --seta --seta-tam 120 --y 1330 --maxh 300 --maxw 560 --hook "Coisa polêmica: você não\nprecisa do ttk Shop\npra ter resultado"`.
+
 ## Alternância nos lotes
 
 Num lote, alternar na ordem dos arquivos do Drive: 1º estilo 1, 2º estilo 2, 3º estilo 1, 4º estilo 2...
