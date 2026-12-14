@@ -51,3 +51,6 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-09-12_16-52-33 | Samuca | TZ1 `_v2` (12/12): sobreposições pelo contexto — pote na mão (inibidor), antes/depois 78→65, pote com rótulo (falsificado) | mesmo hook do TZ1 |
 | Teleprompter-2026-11-12_15-52-27 | Eliton | TZ1 (12/12), cravo-da-índia | hook "Tem um dos alimentos mais poderosos do mundo escondido no seu armário" |
 | Teleprompter-2026-11-12_15-52-27 | Eliton | TZ2 (12/12) | hook "Você joga fora um dos alimentos mais poderosos do mundo" |
+| IMG_1822 | Eliton | "Esse aplicativo aqui me permitiu fazer até dois salários nessa última semana…" (app) estilo 1 + 2 | 14/12 |
+| IMG_1823 | Eliton | "Como eu fiz quatro salários estas últimas duas semanas…" (app) estilo 1 + 2 | 14/12 |
+| IMG_1824 | Eliton | "Ganhando mais que médico em casa…" (app) estilo 1 + 2 | 14/12 |
