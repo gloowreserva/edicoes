@@ -59,3 +59,6 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-14-12_11-49-37 | Eliton | TZ Pro, chia "Se você é daquelas pessoas que atacam a geladeira à noite…" TZ1 + TZ2 | 14/12 |
 | Teleprompter-2026-14-12_11-47-56 | Eliton | TZ Pro, chia "Está passando dias… sem ir ao banheiro?" TZ1 + TZ2 | 14/12 |
 | Teleprompter-2026-14-12_11-51-48 | Eliton | TZ Pro, chia "Tá todo mundo falando da semente de chia… forma errada" TZ1 + TZ2 | 14/12 |
+| Teleprompter-2026-09-12_11-37-57 | Eliton | TZ Pro, "canetinha natural" (chia + limão + vinagre de maçã) TZ1 + TZ2 | 15/12 |
+| Teleprompter-2026-09-12_11-40-51 | Eliton | TZ Pro, "canetinha natural" (mesmo roteiro, outra gravação) TZ1 + TZ2 | 15/12 |
+| IMG_1822, IMG_1823, IMG_1824 | Eliton | subidos de novo em 15/12: idênticos (md5) aos de 14/12, não reeditados | 15/12 |
