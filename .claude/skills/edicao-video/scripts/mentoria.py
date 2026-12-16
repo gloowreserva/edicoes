@@ -184,8 +184,10 @@ for i, (a, b, l) in enumerate(parts):
               f"[c]crop={fw}:{fw}:{int(fxc - fw / 2)}:{ty},scale={TW}:{TW}:flags=lanczos,unsharp=5:5:0.8[th];"
               f"movie={work}/thumbmask.png,format=gray,scale={TW}:{TW}[tm];[th][tm]alphamerge[thr];"
               f"movie={work}/thumbframe.png[tf];"
-              f"[bg][sc]overlay=0:{560}[v1];[v1][tf]overlay={W - TW - 60 - 50}:{560 + sh_ - 140 - 50}[v2];"
-              f"[v2][thr]overlay={W - TW - 60 + 6}:{560 + sh_ - 140 + 6},fps={FPS},setsar=1[v]")
+              + (f"[bg][sc]overlay=0:{FY + 20}[v1];[v1][tf]overlay={(W - TW) // 2 - 50}:{FY + 20 + sh_ + 30 - 50}[v2];"
+                 f"[v2][thr]overlay={(W - TW) // 2 + 6}:{FY + 20 + sh_ + 30 + 6},fps={FPS},setsar=1[v]" if CANVAS == "faixa" else  # faixa: janela do rosto embaixo do slide, sem cobrir nada
+                 f"[bg][sc]overlay=0:{560}[v1];[v1][tf]overlay={W - TW - 60 - 50}:{560 + sh_ - 140 - 50}[v2];"
+                 f"[v2][thr]overlay={W - TW - 60 + 6}:{560 + sh_ - 140 + 6},fps={FPS},setsar=1[v]"))
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-filter_complex", fc, "-map", "[v]",
              "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
              "-threads", "3", out])
