@@ -133,6 +133,7 @@ def face_x(a, b):
 punch = [tuple(x) for x in cfg.get("punch", [])]
 CANVAS = cfg.get("canvas", "vertical")  # vertical | alfredo (cena quadrada no meio, fundo preto, manchete fixa no topo)
 AY = 560  # topo da cena no modo alfredo
+FY, FH = cfg.get("scene_y", 360), cfg.get("scene_h", 1040)  # modo faixa: cena inteira no meio, legenda embaixo dela (não cobre o corpo)
 SC = cfg.get("screen_crop", [0, 130, 1440, 820])
 TH = cfg.get("thumb", [1440, 405, 480, 270])
 
@@ -208,6 +209,14 @@ for i, (a, b, l) in enumerate(parts):
             x0 = int(min(max(cx - sq / 2, 0), 1920 - sq)); y0 = int((1080 - sq) * 0.3)
             v = f"crop={sq}:{sq}:{x0}:{y0},scale={W}:{W}:flags=lanczos,unsharp=5:5:0.5,pad={W}:{H}:0:{AY}:black,fps={FPS},setsar=1"
             run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-vf", v, "-frames:v", str(nf), "-an",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "3", out])
+            continue
+        if CANVAS == "faixa":  # cena no meio sobre o próprio vídeo desfocado; legenda e hook ficam fora da cena
+            chh = int(1080 / z) // 2 * 2; cw = min(1920, int(chh * W / FH)) // 2 * 2
+            x0 = int(min(max(cx - cw / 2, 0), 1920 - cw)); y0 = int((1080 - chh) * 0.3)
+            fc = (f"[0:v]split=2[a][b];[a]crop=1080*9/16:1080:{int(min(max(cx - 304, 0), 1920 - 608))}:0,scale={W}:{H},boxblur=40:4,eq=brightness=-0.32:saturation=0.8[bg];"
+                  f"[b]crop={cw}:{chh}:{x0}:{y0},scale={W}:{FH}:flags=lanczos,unsharp=5:5:0.6[sc];[bg][sc]overlay=0:{FY},fps={FPS},setsar=1[v]")
+            run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(nf), "-an",
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "3", out])
             continue
         cw = int(1080 * 9 / 16 / z) // 2 * 2; chh = int(1080 / z) // 2 * 2
@@ -300,6 +309,7 @@ hook = cfg["hook"]
 FRAME = cfg.get("frame", False)
 def cap_y(t):
     if CANVAS == "alfredo": return AY + 1080 - 110 if layout_at_out(t) not in "SN" else 1380
+    if CANVAS == "faixa": return FY + FH + 100 if layout_at_out(t) not in "SN" else 1500
     if CS == "cinema" and layout_at_out(t) not in "SN": return 1260
     if layout_at_out(t) in "SN": return 1460 if cfg.get("emoji") else 1500
     if cfg.get("emoji"): return 1460  # emoji vai embaixo, longe da boca
@@ -344,6 +354,8 @@ def marca(t):  # *palavra* no texto do hook fica vermelha
     return re.sub(r"\*([^*]+)\*", lambda m: r"{\c&H002B2BE8&}" + m.group(1) + r"{\c&H00FFFFFF&}", t)
 if HS == "manchete":  # Alfredo: manchete fixa o vídeo todo, logo acima da cena
     ass.append(f"Dialogue: 2,{ts(0)},{ts(total)},Head,,0,0,0,,{{\\pos(540,{AY - 40})\\fad(150,0)}}" + marca(hook["text"].upper()).replace("\n", r"\N"))
+elif CANVAS == "faixa":  # hook na faixa de cima, apoiado logo acima da cena (não cobre o rosto)
+    ass.append(f"Dialogue: 2,{ts(0)},{ts(hook['dur'])},Hook,,0,0,0,,{{\\an2\\pos(540,{FY - 28})\\fad(100,200)}}" + hook["text"].replace("\n", r"\N"))
 elif HS == "caixa":  # texto nativo do TikTok: letra preta em caixa branca
     ass.append(f"Dialogue: 2,{ts(0)},{ts(hook['dur'])},HookBox,,0,0,0,,"
                r"{\fad(80,200)\fscx80\fscy80\t(0,150,\fscx104\fscy104)\t(150,240,\fscx100\fscy100)}" + hook["text"].replace("\n", r"\N"))
@@ -401,7 +413,7 @@ for k, br in enumerate(cfg.get("broll", [])):  # estilo Primo Pobre: imagem de a
     if not occ: continue
     a = occ[0]; d = br["dur"]
     inputs += ["-ss", str(br.get("from", 0)), "-t", f"{d + 0.2:.3f}", "-i", br["file"]]; bi = nin; nin += 1
-    bh, by = (W, AY) if CANVAS == "alfredo" else (H, 0)
+    bh, by = (W, AY) if CANVAS == "alfredo" else (FH, FY) if CANVAS == "faixa" else (H, 0)
     vf.append(f"[{bi}:v]scale={W}:{bh}:force_original_aspect_ratio=increase,crop={W}:{bh},fps={FPS},eq=brightness=-0.06:saturation=1.05,"
               f"format=rgba,fade=in:st=0:d=0.12:alpha=1,fade=out:st={d - 0.15:.3f}:d=0.15:alpha=1,setpts=PTS-STARTPTS+{a:.3f}/TB[br{k}];"
               f"{last}[br{k}]overlay=0:{by}:eof_action=pass[bo{k}]")

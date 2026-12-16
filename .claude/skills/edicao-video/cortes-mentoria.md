@@ -28,7 +28,7 @@ Quadros salvos de cada referência: `exemplos/mentoria_refs/refN_quadros.jpg` (v
    - **História de virada com número** (cuidado com promessa de ganho — sinalizar).
    - **Resposta direta a uma dor** ("pra quem tá começando agora...").
    - Descartar: explicação longa sem conclusão, conversa interna da mentoria, nomes de alunos/dados pessoais, telas com informação privada.
-2. **Duração:** 15–45s (ideal ~30s). Máx. 60s só se a história prender do começo ao fim.
+2. **Duração (regra nova do Eliton, 16/12/2026): cortes mais longos, com a fala COMPLETA.** Não cortar a pessoa no meio do raciocínio: usar a transcrição do Whisper para achar onde a ideia começa e onde ela termina de verdade (a conclusão, o "fecho"), e deixar ela completar tudo. Na prática 45–90s; o que manda é a fala estar inteira, não o relógio.
 3. **Começa no meio da ação:** a 1ª frase do vídeo já é a mais forte do trecho. Se a melhor frase está no meio, **puxar ela pro começo** (cold open de 2–4s) e depois seguir do início do raciocínio.
 4. **Final em loop ou em pergunta:** terminar na frase de efeito (que casa com o começo) ou numa chamada natural ("comenta X que eu te explico"). Sem "tchau", sem fade longo.
 5. **Cortes de respiro e repetições** iguais aos estilos 1/2 (fala corrida, só a última tentativa).
@@ -40,6 +40,7 @@ Quadros salvos de cada referência: `exemplos/mentoria_refs/refN_quadros.jpg` (v
   - **O hook nasce do contexto do trecho escolhido**: resume ou provoca exatamente o que a pessoa fala naquele corte (de preferência a própria frase dela, enxugada). Cada um dos 10 cortes tem hook próprio.
   - **Não usar o banco `hooks.md`** (aquele é só do estilo 3/B-roll) nem hook genérico de "app rosa" se o trecho não fala disso.
   - Escrever 2–3 opções por corte e escolher a mais polêmica/curiosa, sem prometer ganho e sem parecer venda. "ttk" no lugar de TikTok.
+- **Legenda que não cobre a pessoa (regra do Eliton, 16/12/2026):** a legenda nunca fica em cima do rosto nem de nenhuma parte do corpo. Padrão: `canvas: "faixa"` no `mentoria.py`: a cena da câmera fica inteira numa faixa no meio da tela (`scene_y` 360, `scene_h` 1040), sobre o próprio vídeo desfocado; o hook fica logo acima da cena e a legenda logo abaixo (y ≈ 1500), visível e fora da área dos botões do TikTok. Nos slides a legenda fica abaixo da janela do rosto.
 - **Legenda da fala** (diferente do estilo 1):
   - 2–4 palavras por vez, **CAIXA ALTA**, fonte grossa, branca com contorno/sombra preta, um pouco abaixo do meio da tela (acima da área dos botões e da descrição).
   - **1 palavra-chave por bloco em destaque** (amarelo `#FFD400`; alternativa rosa do app). Palavras de destaque: números, verbos de ação, "dinheiro", "venda", "seguidores", "app rosa", "ttk".

@@ -59,7 +59,7 @@ Para vídeos **sem fala** (a pessoa só aparece fazendo algo, posando etc.). Nã
 ## Estilo de edição 4 (cortes de mentoria / podcast)
 
 Para tirar **10 cortes virais de uma mentoria longa**. Regras completas, análise das referências e checklist em `cortes-mentoria.md`.
-Resumo: 15–45s, abre na frase mais forte (cold open), uma ideia só, legenda CAIXA ALTA com 1 palavra-chave em amarelo, punch-in na frase de impacto, trilha de fundo baixa, final em loop ou chamada.
+Resumo: fala completa (45–90s, sem cortar a pessoa no meio da ideia), legenda fora do corpo (`canvas: "faixa"`), abre na frase mais forte (cold open), uma ideia só, legenda CAIXA ALTA com 1 palavra-chave em amarelo, punch-in na frase de impacto, trilha de fundo baixa, final em loop ou chamada.
 
 ## Alternância nos lotes
 
