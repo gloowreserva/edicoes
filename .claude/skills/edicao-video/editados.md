@@ -63,3 +63,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-09-12_11-40-51 | Eliton | TZ Pro, "canetinha natural" (mesmo roteiro, outra gravação) TZ1 + TZ2 | 15/12 |
 | IMG_1822, IMG_1823, IMG_1824 | Eliton | subidos de novo em 15/12: idênticos (md5) aos de 14/12, não reeditados | 15/12 |
 | Teleprompter-2026-09-12_11-47-04 | Eliton | TZ Pro, "canetinha natural" 3ª gravação, desafio de 30 dias (subido 2x, idênticos) TZ1 + TZ2 | 16/12 |
+| Teleprompter-2026-11-12_15-47-26 | Eliton | TZ Pro, cravo "Tem um remédio com mais de 2 mil anos…" TZ1 + TZ2 | 16/12 |
+| Teleprompter-2026-11-12_15-54-06 | Eliton | TZ Pro, cravo "Para de comprar suplemento pra prevenir o envelhecimento…" TZ1 + TZ2 | 16/12 |
