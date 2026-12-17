@@ -90,7 +90,13 @@ TZ Pro é uma marca nova do app (ajuda com gordura, lembra a Nulle mas com ideia
 - Sem promessa de quilos, prazos ou cura; frases de risco baixo ("ajuda", "pode contribuir"). Avisar o Vitor se o bruto tiver promessa forte.
 - Antes de editar, ver os frames do vídeo (ffmpeg) para não cobrir o que já aparece no bruto.
 
-**TZ1 — "Autoridade"** (ritmo do estilo 1)
+**Padrão de sobreposição e legenda do TZ1 e TZ2 (Vitor, 17/12 — prioridade nos vídeos da TZ Pro):**
+- Cada sobreposição fica **3 a 4 s** na tela (usar ~3,6 s a partir da palavra que combina).
+- Janela no **canto de cima**, esquerdo ou direito (alternar), **sem tampar o rosto** (Eliton: `"size": [380, 380]`, `"x": 40` ou `"x": 660`, `"y": 190`).
+- Legenda (TZ1) no lugar de sempre, no peito, visível e sem cobrir a boca.
+- Referência aprovada: `Eliton_cravo_s1_TZ1_v2` / `Eliton_cravo_s2_TZ1_v2` (17/12).
+
+**TZ1 — "Autoridade" (ritmo do estilo 1)
 - Hook: a pessoa falando, corte seco no início, zoom de impacto e texto grande de afirmação (ex.: "Pare de tomar chá de canela do jeito errado").
 - Legenda, zoom alternado, ingredientes em card.
 
