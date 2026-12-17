@@ -65,3 +65,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | Teleprompter-2026-09-12_11-47-04 | Eliton | TZ Pro, "canetinha natural" 3ª gravação, desafio de 30 dias (subido 2x, idênticos) TZ1 + TZ2 | 16/12 |
 | Teleprompter-2026-11-12_15-47-26 | Eliton | TZ Pro, cravo "Tem um remédio com mais de 2 mil anos…" TZ1 + TZ2 | 16/12 |
 | Teleprompter-2026-11-12_15-54-06 | Eliton | TZ Pro, cravo "Para de comprar suplemento pra prevenir o envelhecimento…" TZ1 + TZ2 | 16/12 |
+| Teleprompter-2026-11-12_15-55-39 | Eliton | TZ Pro, cravo "A sua avó tava certa…" TZ1 + TZ2 (1º teste do padrão 17/12: sobreposição no canto, 3–4 s) | 17/12 |
+| Teleprompter-2026-11-12_16-02-05 | Eliton | TZ Pro, cravo "Você foi enganado a vida inteira sobre o cravo…" TZ1 + TZ2 (padrão 17/12; regravação de "Pois é, muito baratinho" cortada) | 17/12 |
