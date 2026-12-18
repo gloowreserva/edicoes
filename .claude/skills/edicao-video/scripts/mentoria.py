@@ -173,6 +173,14 @@ for i, (a, b, l) in enumerate(parts):
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-filter_complex", fc, "-map", "[v]",
              "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
              "-threads", "3", out])
+    elif l == "S" and cfg.get("screen_mode") == "phone":
+        # tela de celular (vertical) compartilhada: a tela inteira na faixa do meio, sem cobrir nada
+        x, y, w, h = SC; pw = int(w * FH / h) // 2 * 2
+        fc = (f"[0:v]split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:4,eq=brightness=-0.35[bg];"
+              f"[b]crop={w}:{h}:{x}:{y},scale={pw}:{FH}:flags=lanczos[sc];[bg][sc]overlay={(W - pw) // 2}:{FY},fps={FPS},setsar=1[v]")
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-filter_complex", fc, "-map", "[v]",
+             "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
+             "-threads", "3", out])
     elif l == "S" and cfg.get("screen_mode", "blur") == "show":
         # tela visível (só quando não expõe perfil/dados de aluno) + orador em janela no canto
         x, y, w, h = SC; sh_ = int(W * h / w) // 2 * 2
@@ -196,10 +204,12 @@ for i, (a, b, l) in enumerate(parts):
         x, y, w, h = SC
         fx, fy, fw = cfg.get("thumb_face", [1560, 408, 228])
         BW, BY = 820, 560  # janela abaixo do hook
+        if CANVAS == "faixa":  # janela do rosto no meio da faixa (big_w menor quando a miniatura é pequena e fica borrada)
+            BW = cfg.get("big_w", 820); BY = FY + (FH - BW) // 2
         fc = (f"[0:v]split=2[a][c];"
               f"[a]crop={w}:{h}:{x}:{y},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:4,eq=brightness=-0.35:saturation=0.6[bg];"
               f"[c]crop={fw}:{fw}:{fx}:{fy},scale={BW}:{BW}:flags=lanczos,unsharp=7:7:1.0,eq=contrast=1.05[th];"
-              f"movie={work}/bigmask.png,format=gray[tm];[th][tm]alphamerge[thr];movie={work}/bigframe.png[tf];"
+              f"movie={work}/bigmask.png,format=gray,scale={BW}:{BW}[tm];[th][tm]alphamerge[thr];movie={work}/bigframe.png,scale={BW + 112}:{BW + 112}[tf];"
               f"[bg][tf]overlay={(W - BW) // 2 - 56}:{BY - 56}[v2];[v2][thr]overlay={(W - BW) // 2}:{BY},fps={FPS},setsar=1[v]")
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-filter_complex", fc, "-map", "[v]",
              "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
@@ -216,7 +226,14 @@ for i, (a, b, l) in enumerate(parts):
         if CANVAS == "faixa":  # cena no meio sobre o próprio vídeo desfocado; legenda e hook ficam fora da cena
             chh = int(1080 / z) // 2 * 2; cw = min(1920, int(chh * W / FH)) // 2 * 2
             x0 = int(min(max(cx - cw / 2, 0), 1920 - cw)); y0 = int((1080 - chh) * 0.3)
-            fc = (f"[0:v]split=2[a][b];[a]crop=1080*9/16:1080:{int(min(max(cx - 304, 0), 1920 - 608))}:0,scale={W}:{H},boxblur=40:4,eq=brightness=-0.32:saturation=0.8[bg];"
+            bgc = f"crop=1080*9/16:1080:{int(min(max(cx - 304, 0), 1920 - 608))}:0"
+            if cfg.get("cam_box"):  # câmera vertical (celular) dentro do quadro do Meet: recorta só dentro dela, sem barra preta
+                bx, by, bw, bh = cfg["cam_box"]
+                cw = int(bw / z) // 2 * 2; chh = int(cw * FH / W) // 2 * 2
+                x0 = int(min(max(cx - cw / 2, bx), bx + bw - cw))
+                y0 = int(min(max(by + bh * cfg.get("cam_top", 0.12), by), by + bh - chh))
+                bgc = f"crop={bw}:{bh}:{bx}:{by}"
+            fc = (f"[0:v]split=2[a][b];[a]{bgc},scale={W}:{H},boxblur=40:4,eq=brightness=-0.32:saturation=0.8[bg];"
                   f"[b]crop={cw}:{chh}:{x0}:{y0},scale={W}:{FH}:flags=lanczos,unsharp=5:5:0.6[sc];[bg][sc]overlay=0:{FY},fps={FPS},setsar=1[v]")
             run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", src, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(nf), "-an",
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "3", out])
