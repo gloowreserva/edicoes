@@ -70,3 +70,5 @@ Antes de editar um lote, conferir cada bruto aqui: pelo número do arquivo (o Dr
 | IMG_1709 | Ant | TZ Pro, "Isso aqui é cortisol alto…" (magnésio 5 em 1, sachê azul) TZ1 + TZ2, sem sobreposição (nenhuma imagem combina com a fala) | 18/12 |
 | Teleprompter-2026-09-12_11-37-57 | Eliton | subido de novo em 18/12 (3ª vez): idêntico (md5) ao de 15/12, não reeditado | 18/12 |
 | Teleprompter-2026-09-12_11-40-51, 11-47-04 | Eliton | subidos de novo em 18/12: idênticos (md5) aos de 15/12 e 16/12, não reeditados | 18/12 |
+| Teleprompter-2026-09-12_11-43-37 | Eliton | TZ Pro, desafio da chia (outra gravação do roteiro do 11-47-04) TZ1 + TZ2, padrão 17/12 (chia, limão e vinagre no canto) | 18/12 |
+| Teleprompter-2026-09-12_11-47-04 | Eliton | subido de novo em 18/12 (outra vez): idêntico (md5) ao de 16/12, não reeditado | 18/12 |
