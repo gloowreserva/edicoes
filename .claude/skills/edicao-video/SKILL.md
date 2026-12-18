@@ -223,6 +223,7 @@ Continuar a alternância de onde o lote anterior parou.
 - **Eliton**: barbudo, de óculos (às vezes sem), cabelo raspado (subpasta "Eliton" no Stand By). Rosto alto no quadro: janela pequena no canto (`"size": [380, 400], "x": 40, "y": 160`) e selo de comentário mais baixo (`"y": 1100` no sticker), senão cobrem os óculos.
 - **Mat (Matheus)**: o "alemão", barbudo, olhos claros, sem óculos (subpasta "Matheus" no Stand By). Brutos em 4K HDR; ele costuma andar pela casa mostrando as coisas (não cobrir). Sobreposição em janela pequena no canto.
 - **Samuca (Samuel)**: cara limpa, cabelo grande (subpasta "Samuel" no Stand By).
+- **Ant**: barba curta, cabelo raspado, sem óculos, tatuagem no pescoço (vídeos da TZ Pro; brutos de iPhone HDR deitados). Subpasta no Stand By: confirmar com o Vitor.
 
 ## Nome dos arquivos
 
